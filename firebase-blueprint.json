@@ -81,7 +81,7 @@
         "role": { "type": "string", "enum": ["USER", "MODEL"] },
         "texto": { "type": "string" },
         "modo": { "type": "string", "enum": ["ESTANDAR", "PROFUNDO", "RAPIDO", "BUSQUEDA"] },
-        "fuentes": { "type": "string", "description": "Lista acotada de URLs oficiales (máx 10)" },
+        "fuentes": { "type": "array", "items": { "type": "string" }, "description": "Lista acotada de URLs oficiales (máx 10)" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },

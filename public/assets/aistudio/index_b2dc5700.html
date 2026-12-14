@@ -87,6 +87,7 @@
     .hero {
       position: relative; min-height: 72vh;
       display: flex; align-items: center; overflow: hidden; color: white;
+      background: #0B3D5C;
     }
     .hero-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -415,9 +416,6 @@
   </header>
 
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline poster="assets/1001540529.png">
-      <source src="assets/1001540468.mp4" type="video/mp4" />
-    </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-badge">
@@ -1068,7 +1066,7 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
     }
 
     function calcular() {
-      const monto = Number(document.getElementById("calcMonto").value) || 0;
+      const monto = Math.max(0, Number(document.getElementById("calcMonto").value) || 0);
       const inst = document.getElementById("calcInstancia").value;
       const mod = document.getElementById("calcModalidad").value;
 

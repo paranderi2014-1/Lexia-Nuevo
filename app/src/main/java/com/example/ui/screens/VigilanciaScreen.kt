@@ -92,9 +92,20 @@ fun VigilanciaScreen(
     var editingCase by remember { mutableStateOf<LegalCase?>(null) }
     var showAddAlertDialog by remember { mutableStateOf(false) }
 
+    // Contenido de la alerta pendiente: se muestra cuando el usuario concede el permiso.
+    var pendingNotifTitulo by remember { mutableStateOf<String?>(null) }
+    var pendingNotifResumen by remember { mutableStateOf<String?>(null) }
+
     val notifLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
-    ) { _ -> }
+    ) { granted ->
+        val tituloPendiente = pendingNotifTitulo
+        if (granted && tituloPendiente != null) {
+            NotificationHelper.showLegalNotification(context, tituloPendiente, pendingNotifResumen.orEmpty())
+        }
+        pendingNotifTitulo = null
+        pendingNotifResumen = null
+    }
 
     val cases = (casesState as? UiState.Success)?.data ?: emptyList()
     val alerts = (alertsState as? UiState.Success)?.data ?: emptyList()
@@ -586,6 +597,8 @@ fun VigilanciaScreen(
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                             !NotificationHelper.hasNotificationPermission(context)
                         ) {
+                            pendingNotifTitulo = titulo
+                            pendingNotifResumen = resumen
                             notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         } else {
                             NotificationHelper.showLegalNotification(context, titulo, resumen)
