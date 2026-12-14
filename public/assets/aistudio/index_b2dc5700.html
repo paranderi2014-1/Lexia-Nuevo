@@ -949,9 +949,10 @@ El arancel paraguayo contempla, entre otras, estas reglas:
 
 • <strong>Primera instancia (Art. 32)</strong>: porcentaje sobre el monto del juicio (habitualmente entre 5% y 20%, según materia, cuantía y complejidad).
 • <strong>Segunda y tercera instancia (Art. 33)</strong>: entre el 25% y el 35% de lo que correspondió en primera.
-• Actuaciones <strong>sin cuantía</strong>: jornales fijos (Arts. 44 y siguientes).
-• <strong>Juicio ejecutivo con oposición (Art. 34)</strong>: reducción a 1/3, con mínimos legales.
-• <strong>Ejecución de sentencia (Art. 34)</strong>: reducción a 1/3, mínimo 5% en los casos previstos.
+• Actuaciones <strong>sin cuantía</strong>: jornales mínimos según la actuación (Arts. 5, 22, 37 y 44 y ss.).
+• <strong>Juicio ejecutivo con oposición (Art. 34)</strong>: se aplica el porcentaje del Art. 32 (5%–20%).
+• <strong>Ejecutivo sin oposición</strong>: se reduce a un tercio, con mínimo del 8%.
+• <strong>Ejecución de sentencia (Art. 34)</strong>: un tercio de lo que correspondería, con mínimo del 5%.
 
 El valor del <strong>jornal mínimo</strong> se fija por Resolución del MTESS. El cálculo exacto depende de la actuación tipificada.
 
@@ -1097,7 +1098,7 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       { id: "codigo-penal", keys: ["codigo penal", "ley 1160"] },
       { id: "codigo-ninez", keys: ["ninez", "adolescencia", "ley 1680"] },
       { id: "codigo-organizacion-judicial", keys: ["organizacion judicial", "ley 879"] },
-      { id: "constitucion", keys: ["constitucion nacional"] }
+      { id: "constitucion", keys: ["constitucion nacional", "constitucion"] }
     ];
     let CODIGOS_INDEX = null;
     let codigoActual = null;
@@ -1232,9 +1233,12 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       let arts = codigoArticulos;
       if (q) {
         const num = q.match(/\b(\d{1,4}[a-z]?)\b/);
-        arts = codigoArticulos.filter(a =>
-          (num && a.n === num[1]) || normalize(a.t).includes(q)
+        // El artículo pedido por número va primero; después los que mencionan el texto.
+        const exacto = num ? codigoArticulos.filter(a => a.n === num[1]) : [];
+        const resto = codigoArticulos.filter(a =>
+          !(num && a.n === num[1]) && normalize(a.t).includes(q)
         );
+        arts = [...exacto, ...resto];
       }
       statsEl.textContent =
         `${codigoActual.title} · ${codigoActual.edition} · ${codigoArticulos.length} artículos` +
@@ -1256,8 +1260,17 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
         </div>`;
     }
 
+    function codeKeyMatches(q, key) {
+      const k = normalize(key).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(^|[^a-z0-9])" + k + "([^a-z0-9]|$)").test(q);
+    }
+
+    function codeTokens(text) {
+      return normalize(text).split(/[^a-z0-9]+/).filter(Boolean);
+    }
+
     async function codeAnswer(q) {
-      const code = CODIGOS_KEYS.find(c => c.keys.some(k => q.includes(normalize(k))));
+      const code = CODIGOS_KEYS.find(c => c.keys.some(k => codeKeyMatches(q, k)));
       if (!code) return null;
       const data = await cargarCodigo(code.id);
       if (!data) return null;
@@ -1265,24 +1278,48 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       const ref = q.match(/\b(?:art[ií]culo|art\.?)\s*(\d{1,4}[a-z]?)/);
       if (ref) {
         const art = arts.find(a => a.n === ref[1]);
-        if (!art) return null;
+        if (!art) {
+          return {
+            answer: `<strong>${esc(data.title)} — ${esc(data.number)}</strong><br /><br />No encontré el artículo <strong>${esc(ref[1])}</strong> en el texto cargado (${arts.length} artículos). Puede estar derogado o no formar parte de esta extracción.<br /><br /><span style="font-size:0.85em;opacity:0.85">Verificá el texto oficial en la fuente.</span>`,
+            sources: ["bacn", "legislacion"]
+          };
+        }
         return {
           answer: `<strong>${esc(data.title)} — Art. ${esc(art.n)}</strong><br /><br />${esc(art.t)}<br /><br /><span style="font-size:0.85em;opacity:0.85">${esc(data.edition)} (${esc(data.number)}). Verificá el texto en la fuente oficial.</span>`,
           sources: ["bacn", "legislacion"]
         };
       }
-      const terms = [...new Set(q.split(/[^a-z0-9]+/).filter(t => t.length > 4 && !CORPUS_STOPWORDS.has(t)))];
-      if (terms.length < 2) return null;
+      // El nombre del código ya identifica la fuente: no debe contar como tema.
+      const ignore = new Set();
+      code.keys.forEach(k => codeTokens(k).forEach(t => ignore.add(t)));
+      const terms = [...new Set(q.split(/[^a-z0-9]+/).filter(t =>
+        t.length > 2 && !/^\d+$/.test(t) && !CORPUS_STOPWORDS.has(t) && !ignore.has(t)
+      ))];
+      if (!terms.length) {
+        return {
+          answer: `<strong>${esc(data.title)} — ${esc(data.number)}</strong><br /><br />La memoria tiene <strong>${arts.length} artículos</strong> cargados de este código. Indicá un número (por ejemplo «artículo 91») o un tema (por ejemplo «preaviso», «propiedad», «hurto») para leer el texto.<br /><br /><span style="font-size:0.85em;opacity:0.85">${esc(data.edition)}. Verificá el texto en la fuente oficial.</span>`,
+          sources: ["bacn", "legislacion"]
+        };
+      }
       const bodies = arts.map(a => normalize(a.t));
       const df = {};
       for (const t of terms) df[t] = bodies.reduce((n, b) => n + (b.includes(t) ? 1 : 0), 0);
-      const used = terms.filter(t => df[t] > 0).sort((a, b) => df[a] - df[b]);
+      const used = terms.filter(t => df[t] > 0);
       if (!used.length) return null;
-      const rarest = used[0];
-      const hits = arts.map((a, i) => {
-        if (!bodies[i].includes(rarest)) return null;
-        return { a, score: used.reduce((s, t) => s + (bodies[i].includes(t) ? 1 / df[t] : 0), 0) };
-      }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 3);
+      const rank = (minHits) => arts.map((a, i) => {
+        let hits = 0, score = 0;
+        for (const t of used) {
+          const pos = bodies[i].indexOf(t);
+          if (pos < 0) continue;
+          hits += 1;
+          const veces = bodies[i].split(t).length - 1;
+          // Un término al inicio del artículo lo describe mejor que una mención al pasar.
+          score += (1 / df[t]) * (1 + (pos < 80 ? 1.5 : 0) + Math.min(veces, 3) * 0.15);
+        }
+        return { a, hits, score };
+      }).filter(x => x.hits >= minHits).sort((x, y) => y.score - x.score || y.hits - x.hits);
+      let hits = rank(Math.min(2, used.length)).slice(0, 3);
+      if (!hits.length) hits = rank(1).slice(0, 3);
       if (!hits.length) return null;
       return {
         answer: `<strong>${esc(data.title)} — artículos relacionados</strong> (${esc(data.edition)})<br /><br />` +
@@ -1349,9 +1386,12 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
         }
         if (score > bestScore) { bestScore = score; best = item; }
       }
-      const citaArticulo = /\b(?:art[ií]culo|art\.?)\s*\d{1,4}/.test(q);
-      const codeHit = await codeAnswer(q);
-      if (codeHit && (citaArticulo || !best || bestScore === 0)) return codeHit;
+      // Un código nombrado explícitamente es la fuente más precisa: se responde
+      // con su texto (o con el aviso de artículo no encontrado) antes que nada.
+      const asksJurisprudencia = /jurisprudencia|acuerdo y sentencia|a\. y s\./.test(q);
+      const codeHit = asksJurisprudencia ? null : await codeAnswer(q);
+      if (codeHit) return codeHit;
+      if (best && bestScore >= 2) return best;
       const corpusHit = corpusAnswer(q);
       if (corpusHit && (/\d{1,4}\s*\/\s*\d{2,4}/.test(q) || !best || bestScore === 0)) return corpusHit;
       if (best && bestScore > 0) return best;
@@ -1432,13 +1472,15 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
         maxPct = 0.20 * 0.35;
         fund = "Art. 33 Ley 1376/88 — 2ª/3ª instancia";
       } else if (inst === "ejecutivo") {
-        minPct = 0.05 * 0.33;
-        maxPct = 0.20 * 0.33;
-        fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (1/3)";
+        // Art. 34, 1er apartado: con oposición se aplica el porcentaje del Art. 32.
+        minPct = 0.05;
+        maxPct = 0.20;
+        fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (Art. 32)";
       } else if (inst === "ejecucion") {
-        minPct = 0.05 * 0.33;
-        maxPct = 0.20 * 0.33;
-        fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3)";
+        // Art. 34, último apartado: un tercio del Art. 32, nunca menos del 5%.
+        minPct = 0.05;
+        maxPct = 0.20 / 3;
+        fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3, mínimo 5%)";
       }
 
       let min = monto * minPct;
@@ -1448,7 +1490,7 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
         const jornal = 117077;
         min = jornal * 5;
         max = jornal * 30;
-        fund = "Arts. 44 y ss. Ley 1376/88 — Jornales (sin cuantía)";
+        fund = "Jornales — actuaciones sin cuantía (Arts. 5, 22, 37 y 44 y ss. Ley 1376/88)";
       } else if (mod === "mixta") {
         const jornal = 117077;
         const piso = jornal * 8;
