@@ -87,6 +87,7 @@
     .hero {
       position: relative; min-height: 72vh;
       display: flex; align-items: center; overflow: hidden; color: white;
+      background: #0B3D5C;
     }
     .hero-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -358,6 +359,64 @@
     }
     .price-card li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
+    .memoria-box {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 1.35rem; box-shadow: 0 8px 24px rgba(11,61,92,0.05);
+    }
+    .memoria-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    #memoriaBuscar {
+      flex: 1 1 260px; padding: 0.65rem 0.8rem; border: 1px solid var(--line);
+      border-radius: 10px; font: inherit; outline: none;
+    }
+    #memoriaBuscar:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    .memoria-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .memoria-tabs button {
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.8rem; font-weight: 600;
+      padding: 0.4rem 0.8rem; border-radius: 999px; cursor: pointer;
+    }
+    .memoria-tabs button.active { background: var(--ink); border-color: var(--ink); color: white; }
+    .memoria-stats { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted); }
+    .memoria-codes { display: none; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .memoria-codes.visible { display: flex; }
+    .code-chip {
+      border: 1px solid var(--line); background: white; color: var(--ink);
+      font: inherit; font-size: 0.78rem; font-weight: 600;
+      padding: 0.38rem 0.7rem; border-radius: 8px; cursor: pointer;
+    }
+    .code-chip span { opacity: 0.55; font-weight: 500; margin-left: 0.25rem; }
+    .code-chip.active { background: var(--accent); border-color: var(--accent); color: white; }
+    .code-chip.active span { opacity: 0.85; }
+    .memoria-list {
+      display: grid; gap: 0.7rem; margin-top: 0.75rem;
+      max-height: 540px; overflow: auto; padding-right: 0.3rem;
+    }
+    .memoria-item {
+      border: 1px solid var(--line); border-radius: 12px;
+      padding: 0.85rem 1rem; background: #FBFAF6;
+    }
+    .memoria-item .tag {
+      display: inline-block; font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--accent); background: #EEF7F5; border: 1px solid #B8D9D4;
+      border-radius: 999px; padding: 0.12rem 0.5rem; margin-bottom: 0.35rem;
+    }
+    .memoria-item h4 { font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .memoria-item .meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .memoria-item .body { font-size: 0.85rem; }
+    .memoria-item .body em { color: var(--muted); }
+    .memoria-item a { font-size: 0.78rem; font-weight: 700; }
+    .memoria-empty { font-size: 0.85rem; color: var(--muted); padding: 1rem 0; }
+    .memoria-downloads {
+      margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .memoria-downloads a { font-weight: 700; }
+    .memoria-rules { margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted); }
+    .memoria-rules summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .memoria-rules ul { margin: 0.5rem 0 0 1.1rem; }
+
     footer { background: var(--ink); color: white; padding: 2.75rem 1.5rem 1.75rem; }
     .footer-inner {
       max-width: 1280px; margin: 0 auto;
@@ -407,6 +466,7 @@
         <a href="#modulos">Módulos</a>
         <a href="#protocolo">Protocolo</a>
         <a href="#precios">Precios</a>
+        <a href="#memoria">Memoria</a>
         <a href="#fuentes">Fuentes</a>
         <a href="#lexia" class="btn btn-accent" style="margin-left:0.4rem">Abrir Lexia</a>
       </nav>
@@ -415,9 +475,6 @@
   </header>
 
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline poster="assets/1001540529.png">
-      <source src="assets/1001540468.mp4" type="video/mp4" />
-    </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-badge">
@@ -742,6 +799,37 @@
     </div>
   </section>
 
+  <section class="section" id="memoria" style="padding-top:1.5rem">
+    <div class="section-header">
+      <div class="kicker">Memoria jurídica · Corpus v0.2</div>
+      <h2>Base de conocimiento jurídico</h2>
+      <p>Legislación, relaciones de reforma, jurisprudencia verificable y el texto completo de los ocho códigos, artículo por artículo, cada registro con su fuente oficial. Fecha de corte de la extracción: 13-12-2026.</p>
+    </div>
+    <div class="memoria-box">
+      <div class="memoria-toolbar">
+        <input type="search" id="memoriaBuscar" placeholder="Buscar por norma, artículo, tema o A. y S.…" autocomplete="off" />
+        <div class="memoria-tabs" id="memoriaTabs">
+          <button type="button" class="active" data-tab="todos">Todo</button>
+          <button type="button" data-tab="legislacion">Legislación</button>
+          <button type="button" data-tab="reformas">Reformas</button>
+          <button type="button" data-tab="jurisprudencia">Jurisprudencia</button>
+          <button type="button" data-tab="codigos">Códigos</button>
+        </div>
+      </div>
+      <div class="memoria-codes" id="memoriaCodes"></div>
+      <div class="memoria-stats" id="memoriaStats">Cargando memoria jurídica…</div>
+      <div class="memoria-list" id="memoriaList"></div>
+      <details class="memoria-rules" id="memoriaRules"></details>
+      <div class="memoria-downloads">
+        <span>Descargar corpus:</span>
+        <a href="assets/aistudio/corpus/lexiapy_corpus_v0_2.json" download>JSON v0.2</a>
+        <a href="assets/aistudio/corpus/legislacion.csv" download>Legislación (CSV)</a>
+        <a href="assets/aistudio/corpus/modificaciones.csv" download>Reformas (CSV)</a>
+        <a href="assets/aistudio/corpus/jurisprudencia.csv" download>Jurisprudencia (CSV)</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="fuentes" style="padding-top:1.5rem">
     <div class="section-header">
       <div class="kicker">Verificación obligatoria</div>
@@ -861,9 +949,10 @@ El arancel paraguayo contempla, entre otras, estas reglas:
 
 • <strong>Primera instancia (Art. 32)</strong>: porcentaje sobre el monto del juicio (habitualmente entre 5% y 20%, según materia, cuantía y complejidad).
 • <strong>Segunda y tercera instancia (Art. 33)</strong>: entre el 25% y el 35% de lo que correspondió en primera.
-• Actuaciones <strong>sin cuantía</strong>: jornales fijos (Arts. 44 y siguientes).
-• <strong>Juicio ejecutivo con oposición (Art. 34)</strong>: reducción a 1/3, con mínimos legales.
-• <strong>Ejecución de sentencia (Art. 34)</strong>: reducción a 1/3, mínimo 5% en los casos previstos.
+• Actuaciones <strong>sin cuantía</strong>: jornales mínimos según la actuación (Arts. 5, 22, 37 y 44 y ss.).
+• <strong>Juicio ejecutivo con oposición (Art. 34)</strong>: se aplica el porcentaje del Art. 32 (5%–20%).
+• <strong>Ejecutivo sin oposición</strong>: se reduce a un tercio, con mínimo del 8%.
+• <strong>Ejecución de sentencia (Art. 34)</strong>: un tercio de lo que correspondería, con mínimo del 5%.
 
 El valor del <strong>jornal mínimo</strong> se fija por Resolución del MTESS. El cálculo exacto depende de la actuación tipificada.
 
@@ -993,7 +1082,301 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
-    function findAnswer(text) {
+    // ── Memoria jurídica: corpus jurídico v0.2 (legislación, reformas y jurisprudencia) ──
+    const CORPUS_URL = "assets/aistudio/corpus/lexiapy_corpus_v0_2.json";
+    const MEMORIA_LIMIT = 80;
+    const CORPUS_STOPWORDS = new Set(["que", "como", "para", "sobre", "dice", "este", "esta", "por", "con", "los", "las", "del", "una", "unos", "mas", "pero", "cuando", "donde", "desde", "hasta", "segun", "tiene", "hay", "son", "sea", "muy", "todo", "aplica", "cuanto", "cual", "cuales"]);
+    let CORPUS = null;
+    let memoriaTab = "todos";
+    let memoriaQuery = "";
+    const CODIGOS_INDEX_URL = "assets/aistudio/corpus/codigos/index.json";
+    const CODIGOS_KEYS = [
+      { id: "codigo-trabajo", keys: ["codigo del trabajo", "codigo laboral", "ley 213"] },
+      { id: "codigo-civil", keys: ["codigo civil", "ley 1183"] },
+      { id: "codigo-procesal-civil", keys: ["procesal civil", "ley 1337"] },
+      { id: "codigo-procesal-penal", keys: ["procesal penal", "ley 1286"] },
+      { id: "codigo-penal", keys: ["codigo penal", "ley 1160"] },
+      { id: "codigo-ninez", keys: ["ninez", "adolescencia", "ley 1680"] },
+      { id: "codigo-organizacion-judicial", keys: ["organizacion judicial", "ley 879"] },
+      { id: "constitucion", keys: ["constitucion nacional", "constitucion"] }
+    ];
+    let CODIGOS_INDEX = null;
+    let codigoActual = null;
+    let codigoArticulos = null;
+    const codigoCache = {};
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function corpusItems() {
+      if (!CORPUS) return [];
+      const legislacion = (CORPUS.legislation || []).map(x => ({
+        kind: "legislacion",
+        title: (x.number ? x.number + " — " : "") + (x.title || ""),
+        meta: [x.type, x.year, x.legal_status].filter(Boolean).join(" · "),
+        body: esc(x.notes || x.extraction || ""),
+        link: x.official_source || x.official_pdf || ""
+      }));
+      const reformas = (CORPUS.amendments || []).map(x => ({
+        kind: "reformas",
+        title: x.number + (x.year ? " (" + x.year + ")" : ""),
+        meta: [x.relationship, x.verification].filter(Boolean).join(" · "),
+        body: esc((x.modifies ? "Modifica: " + x.modifies : "") + (x.notes ? " — " + x.notes : "")),
+        link: x.source || ""
+      }));
+      const jurisprudencia = (CORPUS.jurisprudence || []).map(x => ({
+        kind: "jurisprudencia",
+        title: [x.decision, x.chamber].filter(Boolean).join(" — "),
+        meta: [x.date, x.case_number ? "Exp. " + x.case_number : "", x.source_type].filter(Boolean).join(" · "),
+        body: [
+          x.caption ? "<em>" + esc(x.caption) + "</em>" : "",
+          x.issue ? "<strong>Tema:</strong> " + esc(x.issue) : "",
+          x.holding ? "<strong>Decisión:</strong> " + esc(x.holding) : ""
+        ].filter(Boolean).join("<br />"),
+        link: x.source || ""
+      }));
+      return [...legislacion, ...reformas, ...jurisprudencia];
+    }
+
+    function renderMemoria() {
+      const listEl = document.getElementById("memoriaList");
+      const statsEl = document.getElementById("memoriaStats");
+      if (!listEl || !statsEl) return;
+      if (memoriaTab === "codigos") { renderCodigoArticulos(); return; }
+      if (!CORPUS) return;
+      const q = normalize(memoriaQuery).trim();
+      const items = corpusItems().filter(it => memoriaTab === "todos" || it.kind === memoriaTab);
+      const matches = q ? items.filter(it => normalize(it.title + " " + it.meta + " " + it.body).includes(q)) : items;
+      statsEl.textContent =
+        `${(CORPUS.legislation || []).length} normas · ${(CORPUS.amendments || []).length} reformas · ${(CORPUS.jurisprudence || []).length} fallos · corpus v${CORPUS.version || ""} · corte ${CORPUS.created_at || ""}` +
+        (q ? ` — ${matches.length} resultado(s)` : "");
+      if (!matches.length) {
+        listEl.innerHTML = `<div class="memoria-empty">No hay registros en la memoria jurídica para esa búsqueda.</div>`;
+        return;
+      }
+      listEl.innerHTML = matches.slice(0, MEMORIA_LIMIT).map(it => `
+        <article class="memoria-item">
+          <span class="tag">${it.kind}</span>
+          <h4>${esc(it.title)}</h4>
+          ${it.meta ? `<div class="meta">${esc(it.meta)}</div>` : ""}
+          ${it.body ? `<div class="body">${it.body}</div>` : ""}
+          ${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">Ver fuente oficial ↗</a>` : ""}
+        </article>`).join("") +
+        (matches.length > MEMORIA_LIMIT ? `<div class="memoria-empty">Mostrando ${MEMORIA_LIMIT} de ${matches.length}. Afiná la búsqueda.</div>` : "");
+    }
+
+    function renderMemoriaRules() {
+      const el = document.getElementById("memoriaRules");
+      const rules = (CORPUS && CORPUS.data_quality_rules) || [];
+      if (!el || !rules.length) return;
+      el.innerHTML = `<summary>Reglas de calidad del corpus (${rules.length})</summary><ul>` +
+        rules.map(r => `<li>${esc(r)}</li>`).join("") + `</ul>`;
+    }
+
+    function renderCodigosSelector() {
+      const el = document.getElementById("memoriaCodes");
+      if (!el || !CODIGOS_INDEX) return;
+      el.innerHTML = (CODIGOS_INDEX.codes || []).map(c =>
+        `<button type="button" class="code-chip${codigoActual && codigoActual.id === c.id ? " active" : ""}" data-code="${c.id}">${esc(c.title)}<span>${c.count}</span></button>`
+      ).join("");
+      el.querySelectorAll("button").forEach(btn =>
+        btn.addEventListener("click", () => seleccionarCodigo(btn.getAttribute("data-code")))
+      );
+    }
+
+    async function cargarCodigo(id) {
+      if (codigoCache[id]) return codigoCache[id];
+      const meta = ((CODIGOS_INDEX && CODIGOS_INDEX.codes) || []).find(c => c.id === id);
+      if (!meta) return null;
+      try {
+        const r = await fetch("assets/aistudio/corpus/codigos/" + meta.file);
+        if (!r.ok) throw new Error("codigo");
+        codigoCache[id] = await r.json();
+        return codigoCache[id];
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function seleccionarCodigo(id) {
+      const meta = ((CODIGOS_INDEX && CODIGOS_INDEX.codes) || []).find(c => c.id === id);
+      if (!meta) return;
+      codigoActual = meta;
+      codigoArticulos = null;
+      renderCodigosSelector();
+      renderCodigoArticulos();
+      const data = await cargarCodigo(id);
+      if (codigoActual && codigoActual.id === id) {
+        codigoArticulos = data ? (data.articles || []) : [];
+        renderCodigoArticulos();
+      }
+    }
+
+    function renderCodigoArticulos() {
+      const listEl = document.getElementById("memoriaList");
+      const statsEl = document.getElementById("memoriaStats");
+      if (!listEl || !statsEl) return;
+      if (!codigoActual) {
+        statsEl.textContent = "Elegí un código para leer su texto completo.";
+        listEl.innerHTML = "";
+        return;
+      }
+      if (!codigoArticulos) {
+        statsEl.textContent = "Cargando " + codigoActual.title + "…";
+        listEl.innerHTML = "";
+        return;
+      }
+      const q = normalize(memoriaQuery).trim();
+      let arts = codigoArticulos;
+      if (q) {
+        const num = q.match(/\b(\d{1,4}[a-z]?)\b/);
+        // El artículo pedido por número va primero; después los que mencionan el texto.
+        const exacto = num ? codigoArticulos.filter(a => a.n === num[1]) : [];
+        const resto = codigoArticulos.filter(a =>
+          !(num && a.n === num[1]) && normalize(a.t).includes(q)
+        );
+        arts = [...exacto, ...resto];
+      }
+      statsEl.textContent =
+        `${codigoActual.title} · ${codigoActual.edition} · ${codigoArticulos.length} artículos` +
+        (q ? ` — ${arts.length} resultado(s)` : "");
+      if (!arts.length) {
+        listEl.innerHTML = `<div class="memoria-empty">No se encontró ese artículo o tema en ${esc(codigoActual.title)}.</div>`;
+        return;
+      }
+      const shown = arts.slice(0, MEMORIA_LIMIT);
+      listEl.innerHTML = shown.map(a => `
+        <article class="memoria-item">
+          <span class="tag">Art. ${esc(a.n)}</span>
+          <div class="body">${esc(a.t)}</div>
+        </article>`).join("") +
+        `<div class="memoria-empty">
+          ${arts.length > MEMORIA_LIMIT ? `Mostrando ${MEMORIA_LIMIT} de ${arts.length}. Afiná la búsqueda.<br />` : ""}
+          Texto completo según ${esc(codigoActual.edition)} (${esc(codigoActual.number)}).
+          <a href="${esc(codigoActual.source)}" target="_blank" rel="noopener">Ver fuente oficial ↗</a>
+        </div>`;
+    }
+
+    function codeKeyMatches(q, key) {
+      const k = normalize(key).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(^|[^a-z0-9])" + k + "([^a-z0-9]|$)").test(q);
+    }
+
+    function codeTokens(text) {
+      return normalize(text).split(/[^a-z0-9]+/).filter(Boolean);
+    }
+
+    async function codeAnswer(q) {
+      const code = CODIGOS_KEYS.find(c => c.keys.some(k => codeKeyMatches(q, k)));
+      if (!code) return null;
+      const data = await cargarCodigo(code.id);
+      if (!data) return null;
+      const arts = data.articles || [];
+      const ref = q.match(/\b(?:art[ií]culo|art\.?)\s*(\d{1,4}[a-z]?)/);
+      if (ref) {
+        const art = arts.find(a => a.n === ref[1]);
+        if (!art) {
+          return {
+            answer: `<strong>${esc(data.title)} — ${esc(data.number)}</strong><br /><br />No encontré el artículo <strong>${esc(ref[1])}</strong> en el texto cargado (${arts.length} artículos). Puede estar derogado o no formar parte de esta extracción.<br /><br /><span style="font-size:0.85em;opacity:0.85">Verificá el texto oficial en la fuente.</span>`,
+            sources: ["bacn", "legislacion"]
+          };
+        }
+        return {
+          answer: `<strong>${esc(data.title)} — Art. ${esc(art.n)}</strong><br /><br />${esc(art.t)}<br /><br /><span style="font-size:0.85em;opacity:0.85">${esc(data.edition)} (${esc(data.number)}). Verificá el texto en la fuente oficial.</span>`,
+          sources: ["bacn", "legislacion"]
+        };
+      }
+      // El nombre del código ya identifica la fuente: no debe contar como tema.
+      const ignore = new Set();
+      code.keys.forEach(k => codeTokens(k).forEach(t => ignore.add(t)));
+      const terms = [...new Set(q.split(/[^a-z0-9]+/).filter(t =>
+        t.length > 2 && !/^\d+$/.test(t) && !CORPUS_STOPWORDS.has(t) && !ignore.has(t)
+      ))];
+      if (!terms.length) {
+        return {
+          answer: `<strong>${esc(data.title)} — ${esc(data.number)}</strong><br /><br />La memoria tiene <strong>${arts.length} artículos</strong> cargados de este código. Indicá un número (por ejemplo «artículo 91») o un tema (por ejemplo «preaviso», «propiedad», «hurto») para leer el texto.<br /><br /><span style="font-size:0.85em;opacity:0.85">${esc(data.edition)}. Verificá el texto en la fuente oficial.</span>`,
+          sources: ["bacn", "legislacion"]
+        };
+      }
+      const bodies = arts.map(a => normalize(a.t));
+      const df = {};
+      for (const t of terms) df[t] = bodies.reduce((n, b) => n + (b.includes(t) ? 1 : 0), 0);
+      const used = terms.filter(t => df[t] > 0);
+      if (!used.length) return null;
+      const rank = (minHits) => arts.map((a, i) => {
+        let hits = 0, score = 0;
+        for (const t of used) {
+          const pos = bodies[i].indexOf(t);
+          if (pos < 0) continue;
+          hits += 1;
+          const veces = bodies[i].split(t).length - 1;
+          // Un término al inicio del artículo lo describe mejor que una mención al pasar.
+          score += (1 / df[t]) * (1 + (pos < 80 ? 1.5 : 0) + Math.min(veces, 3) * 0.15);
+        }
+        return { a, hits, score };
+      }).filter(x => x.hits >= minHits).sort((x, y) => y.score - x.score || y.hits - x.hits);
+      let hits = rank(Math.min(2, used.length)).slice(0, 3);
+      if (!hits.length) hits = rank(1).slice(0, 3);
+      if (!hits.length) return null;
+      return {
+        answer: `<strong>${esc(data.title)} — artículos relacionados</strong> (${esc(data.edition)})<br /><br />` +
+          hits.map(({ a }) => `<strong>Art. ${esc(a.n)}</strong> — ${esc(a.t.length > 420 ? a.t.slice(0, 420) + "…" : a.t)}<br /><br />`).join("") +
+          `<span style="font-size:0.85em;opacity:0.85">Verificá el texto en la fuente oficial.</span>`,
+        sources: ["bacn", "legislacion"]
+      };
+    }
+
+    function corpusAnswer(q) {
+      if (!CORPUS) return null;
+      const terms = [...new Set(normalize(q).split(/[^a-z0-9]+/).filter(t => t.length > 3 && !CORPUS_STOPWORDS.has(t)))];
+      if (!terms.length) return null;
+      const scored = corpusItems().map(it => {
+        const hay = normalize(it.title + " " + it.meta + " " + it.body.replace(/<[^>]+>/g, " "));
+        let score = 0;
+        for (const t of terms) if (hay.includes(t)) score += 1;
+        return { it, score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+      if (!scored.length) return null;
+      const top = scored.slice(0, 4);
+      const answer = `<strong>Memoria jurídica — registros que coinciden con tu consulta</strong> (corpus v${esc(CORPUS.version || "")}, corte ${esc(CORPUS.created_at || "")})<br /><br />` +
+        top.map(({ it }) => `<strong>${esc(it.title)}</strong><br />` +
+          (it.meta ? `<span style="font-size:0.85em;opacity:0.85">${esc(it.meta)}</span><br />` : "") +
+          (it.body ? `${it.body}<br />` : "") +
+          (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">Fuente oficial ↗</a>` : "") +
+          `<br />`).join("");
+      return { answer, sources: ["bacn", "jurisprudencia"], score: top[0].score };
+    }
+
+    fetch(CORPUS_URL)
+      .then(r => { if (!r.ok) throw new Error("corpus"); return r.json(); })
+      .then(data => { CORPUS = data; renderMemoria(); renderMemoriaRules(); })
+      .catch(() => {
+        const statsEl = document.getElementById("memoriaStats");
+        if (statsEl) statsEl.textContent = "No se pudo cargar la memoria jurídica local. Consultá las fuentes oficiales en la sección Fuentes.";
+      });
+
+    fetch(CODIGOS_INDEX_URL)
+      .then(r => { if (!r.ok) throw new Error("codigos"); return r.json(); })
+      .then(data => { CODIGOS_INDEX = data; renderCodigosSelector(); })
+      .catch(() => { CODIGOS_INDEX = null; });
+
+    document.getElementById("memoriaBuscar").addEventListener("input", (e) => {
+      memoriaQuery = e.target.value;
+      renderMemoria();
+    });
+    document.querySelectorAll("#memoriaTabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        memoriaTab = btn.getAttribute("data-tab");
+        document.querySelectorAll("#memoriaTabs button").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("memoriaCodes").classList.toggle("visible", memoriaTab === "codigos");
+        renderMemoria();
+      });
+    });
+
+    async function findAnswer(text) {
       const q = normalize(text);
       let best = null, bestScore = 0;
       for (const item of KNOWLEDGE) {
@@ -1003,7 +1386,16 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
         }
         if (score > bestScore) { bestScore = score; best = item; }
       }
+      // Un código nombrado explícitamente es la fuente más precisa: se responde
+      // con su texto (o con el aviso de artículo no encontrado) antes que nada.
+      const asksJurisprudencia = /jurisprudencia|acuerdo y sentencia|a\. y s\./.test(q);
+      const codeHit = asksJurisprudencia ? null : await codeAnswer(q);
+      if (codeHit) return codeHit;
+      if (best && bestScore >= 2) return best;
+      const corpusHit = corpusAnswer(q);
+      if (corpusHit && (/\d{1,4}\s*\/\s*\d{2,4}/.test(q) || !best || bestScore === 0)) return corpusHit;
       if (best && bestScore > 0) return best;
+      if (corpusHit) return corpusHit;
 
       return {
         answer: `Gracias por la consulta. Para una orientación más precisa necesito un poco más de contexto (materia, instancia, pretensión o, si ya lo tienes, el número de Acuerdo y Sentencia).
@@ -1050,9 +1442,9 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
       inputEl.value = "";
       addMessage("user", text.replace(/</g, "&lt;"));
       showTyping();
-      setTimeout(() => {
+      setTimeout(async () => {
         hideTyping();
-        const result = findAnswer(text);
+        const result = await findAnswer(text);
         addMessage("assistant", result.answer + sourcesHTML(result.sources));
       }, 650 + Math.random() * 500);
     }
@@ -1068,7 +1460,7 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
     }
 
     function calcular() {
-      const monto = Number(document.getElementById("calcMonto").value) || 0;
+      const monto = Math.max(0, Number(document.getElementById("calcMonto").value) || 0);
       const inst = document.getElementById("calcInstancia").value;
       const mod = document.getElementById("calcModalidad").value;
 
@@ -1080,13 +1472,15 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
         maxPct = 0.20 * 0.35;
         fund = "Art. 33 Ley 1376/88 — 2ª/3ª instancia";
       } else if (inst === "ejecutivo") {
-        minPct = 0.05 * 0.33;
-        maxPct = 0.20 * 0.33;
-        fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (1/3)";
+        // Art. 34, 1er apartado: con oposición se aplica el porcentaje del Art. 32.
+        minPct = 0.05;
+        maxPct = 0.20;
+        fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (Art. 32)";
       } else if (inst === "ejecucion") {
-        minPct = 0.05 * 0.33;
-        maxPct = 0.20 * 0.33;
-        fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3)";
+        // Art. 34, último apartado: un tercio del Art. 32, nunca menos del 5%.
+        minPct = 0.05;
+        maxPct = 0.20 / 3;
+        fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3, mínimo 5%)";
       }
 
       let min = monto * minPct;
@@ -1096,7 +1490,7 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
         const jornal = 117077;
         min = jornal * 5;
         max = jornal * 30;
-        fund = "Arts. 44 y ss. Ley 1376/88 — Jornales (sin cuantía)";
+        fund = "Jornales — actuaciones sin cuantía (Arts. 5, 22, 37 y 44 y ss. Ley 1376/88)";
       } else if (mod === "mixta") {
         const jornal = 117077;
         const piso = jornal * 8;

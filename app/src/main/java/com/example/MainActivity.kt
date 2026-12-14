@@ -39,6 +39,7 @@ import com.example.data.preferences.ThemePreference
 import com.example.data.preferences.UserPreferencesStore
 import com.example.security.BiometricHelper
 import com.example.security.configureAppCheck
+import kotlinx.coroutines.flow.map
 import com.example.ui.LexIaMainShell
 import com.example.ui.auth.AuthScreen
 import com.example.ui.theme.LexIaTheme
@@ -122,7 +123,11 @@ private fun BiometricGate(
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
-    val biometricEnabled by prefsStore.biometricLockLocal.collectAsStateWithLifecycle(initialValue = false)
+    // null = la preferencia todavía no se leyó de DataStore: no decidir aún, si no
+    // el primer frame (initialValue=false) desbloquearía la app antes de saberlo.
+    val biometricEnabled: Boolean? by prefsStore.biometricLockLocal
+        .map<Boolean, Boolean?> { it }
+        .collectAsStateWithLifecycle(initialValue = null)
     var unlocked by remember { mutableStateOf(false) }
     var bioError by remember { mutableStateOf<String?>(null) }
 
@@ -132,7 +137,8 @@ private fun BiometricGate(
     }
 
     LaunchedEffect(biometricEnabled) {
-        if (!biometricEnabled || !canAuth) {
+        if (biometricEnabled == null) return@LaunchedEffect
+        if (biometricEnabled == false || !canAuth) {
             unlocked = true
         } else if (!unlocked && activity != null) {
             BiometricHelper.authenticate(
@@ -143,7 +149,13 @@ private fun BiometricGate(
         }
     }
 
-    if (!biometricEnabled || unlocked || !canAuth) {
+    val bloqueoActivo = biometricEnabled
+    if (bloqueoActivo == null) {
+        // Esperando la preferencia real: no mostramos contenido para no filtrarlo.
+        return
+    }
+
+    if (!bloqueoActivo || unlocked || !canAuth) {
         content()
     } else {
         Box(

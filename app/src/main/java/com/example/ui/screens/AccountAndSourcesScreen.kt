@@ -421,20 +421,26 @@ fun AccountAndSourcesScreen(
                                     checked = localBiometricEnabled,
                                     onCheckedChange = { enable ->
                                         val activity = context as? FragmentActivity
-                                        if (enable && activity != null && BiometricHelper.isBiometricOrDeviceCredentialAvailable(activity)) {
-                                            BiometricHelper.authenticate(
-                                                activity = activity,
-                                                title = "Activar Protección Biométrica",
-                                                subtitle = "Verifica tu huella o PIN para activar el bloqueo",
-                                                onSuccess = {
-                                                    onToggleBiometric(true)
-                                                    onSaveProfileSettings(nameDraft, roleDraft, true, localDailyReminder)
-                                                },
-                                                onError = { msg -> onShowMessage(msg) }
-                                            )
+                                        if (enable) {
+                                            if (activity != null && BiometricHelper.isBiometricOrDeviceCredentialAvailable(activity)) {
+                                                BiometricHelper.authenticate(
+                                                    activity = activity,
+                                                    title = "Activar Protección Biométrica",
+                                                    subtitle = "Verifica tu huella o PIN para activar el bloqueo",
+                                                    onSuccess = {
+                                                        onToggleBiometric(true)
+                                                        onSaveProfileSettings(nameDraft, roleDraft, true, localDailyReminder)
+                                                    },
+                                                    onError = { msg -> onShowMessage(msg) }
+                                                )
+                                            } else {
+                                                // Sin huella ni PIN disponible el bloqueo no podría pedirse nunca.
+                                                onShowMessage("Este dispositivo no tiene huella ni PIN configurado para el bloqueo.")
+                                                onToggleBiometric(false)
+                                            }
                                         } else {
-                                            onToggleBiometric(enable)
-                                            onSaveProfileSettings(nameDraft, roleDraft, enable, localDailyReminder)
+                                            onToggleBiometric(false)
+                                            onSaveProfileSettings(nameDraft, roleDraft, false, localDailyReminder)
                                         }
                                     }
                                 )

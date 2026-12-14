@@ -517,7 +517,7 @@ private fun CalculatorsPane(
         } else {
             val salario = salarioText.toLongOrNull() ?: 0L
             val anios = aniosText.toIntOrNull() ?: 0
-            val meses = (mesesAnioText.toIntOrNull() ?: 1).coerceIn(1, 12)
+            val meses = (mesesAnioText.toIntOrNull() ?: 1).coerceIn(0, 12)
             val hex = horasExtrasText.toIntOrNull() ?: 0
             val labRes = remember(salario, anios, meses, esDespido, hex) {
                 onCalculateLaboral(salario, anios, meses, esDespido, hex)

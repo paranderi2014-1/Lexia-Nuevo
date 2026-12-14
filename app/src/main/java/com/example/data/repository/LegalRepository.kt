@@ -497,9 +497,12 @@ class LegalRepository(
         return try {
             val uid = requireUserId(userId)
             val docs = db.collection("users").document(uid).collection("chatMessages").get().await()
-            val batch = db.batch()
-            docs.documents.forEach { batch.delete(it.reference) }
-            batch.commit().await()
+            // Firestore limita a 500 escrituras por batch: se borra en tandas.
+            docs.documents.chunked(500).forEach { tanda ->
+                val batch = db.batch()
+                tanda.forEach { batch.delete(it.reference) }
+                batch.commit().await()
+            }
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e

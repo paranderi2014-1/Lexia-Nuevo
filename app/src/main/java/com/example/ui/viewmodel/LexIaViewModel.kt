@@ -237,6 +237,11 @@ class LexIaViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Fallo en conversación de voz en vivo", e)
+                try {
+                    liveSession?.close()
+                } catch (_: Exception) {
+                }
+                liveSession = null
                 _liveVoiceActive.value = false
                 _liveVoiceStatus.value = e.localizedMessage ?: "No se pudo iniciar la sesión de voz."
             }
@@ -245,16 +250,21 @@ class LexIaViewModel(
 
     fun stopLiveVoice() {
         viewModelScope.launch {
+            val session = liveSession
+            liveSession = null
+            liveJob?.cancel()
+            _liveVoiceActive.value = false
+            _liveVoiceStatus.value = null
+            // Cada cierre va por separado: si falla uno, el otro igual se intenta.
             try {
-                liveSession?.stopAudioConversation()
-                liveSession?.close()
+                session?.stopAudioConversation()
+            } catch (e: Exception) {
+                Log.w(TAG, "Error al detener la conversación de voz", e)
+            }
+            try {
+                session?.close()
             } catch (e: Exception) {
                 Log.w(TAG, "Error al cerrar LiveSession", e)
-            } finally {
-                liveSession = null
-                liveJob?.cancel()
-                _liveVoiceActive.value = false
-                _liveVoiceStatus.value = null
             }
         }
     }
@@ -280,14 +290,16 @@ class LexIaViewModel(
                 fund = "Art. 33 Ley 1376/88 — 2ª/3ª instancia"
             }
             HonorariosInstancia.EJECUTIVO -> {
-                minPct = 0.05 * 0.33
-                maxPct = 0.20 * 0.33
-                fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (1/3)"
+                // Art. 34, 1er apartado: con oposición rige el porcentaje del Art. 32.
+                minPct = 0.05
+                maxPct = 0.20
+                fund = "Art. 34 Ley 1376/88 — Ejecutivo con oposición (Art. 32)"
             }
             HonorariosInstancia.EJECUCION -> {
-                minPct = 0.05 * 0.33
-                maxPct = 0.20 * 0.33
-                fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3)"
+                // Art. 34, último apartado: un tercio del Art. 32, nunca menos del 5%.
+                minPct = 0.05
+                maxPct = 0.20 / 3
+                fund = "Art. 34 Ley 1376/88 — Ejecución de sentencia (1/3, mínimo 5%)"
             }
         }
 
@@ -298,7 +310,7 @@ class LexIaViewModel(
         if (modalidad == HonorariosModalidad.JORNALES) {
             min = jornal * 5
             max = jornal * 30
-            fund = "Arts. 44 y ss. Ley 1376/88 — Jornales (sin cuantía)"
+            fund = "Jornales — actuaciones sin cuantía (Arts. 5, 22, 37 y 44 y ss. Ley 1376/88)"
         } else if (modalidad == HonorariosModalidad.MIXTA) {
             val piso = jornal * 8
             min = maxOf(min, piso)
@@ -335,8 +347,8 @@ class LexIaViewModel(
             aniosAntiguedad <= 10 -> 18
             else -> 30
         }
-        val vacaciones = ((salarioDia * diasVacaciones) * (mesesAnioActual.coerceIn(1, 12) / 12.0)).toLong()
-        val aguinaldo = ((salarioMensualGs * mesesAnioActual.coerceIn(1, 12)) / 12.0).toLong()
+        val vacaciones = ((salarioDia * diasVacaciones) * (mesesAnioActual.coerceIn(0, 12) / 12.0)).toLong()
+        val aguinaldo = ((salarioMensualGs * mesesAnioActual.coerceIn(0, 12)) / 12.0).toLong()
         val horasExtras = (salarioHora * 1.5 * horasExtrasDiurnas.coerceAtLeast(0)).toLong()
 
         val total = preaviso + indemnizacion + vacaciones + aguinaldo + horasExtras
@@ -520,6 +532,11 @@ class LexIaViewModel(
             liveSession?.stopAudioConversation()
         } catch (_: Exception) {
         }
+        try {
+            liveSession?.close()
+        } catch (_: Exception) {
+        }
+        liveSession = null
     }
 
     private companion object {

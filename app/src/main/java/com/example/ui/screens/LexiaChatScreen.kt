@@ -108,8 +108,12 @@ fun LexiaChatScreen(
     val messages = (messagesState as? UiState.Success)?.data ?: emptyList()
 
     LaunchedEffect(messages.size, streamState) {
-        if (messages.isNotEmpty()) {
-            listState.animateScrollToItem(messages.size - 1)
+        // La burbuja de "pensando"/streaming se dibuja después de los mensajes:
+        // hay que incluirla en el índice para que la respuesta quede a la vista.
+        val itemStreaming = if (streamState is LexiaStreamState.Idle) 0 else 1
+        val destino = messages.size - 1 + itemStreaming
+        if (destino >= 0) {
+            listState.animateScrollToItem(destino)
         }
     }
 
