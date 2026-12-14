@@ -359,6 +359,54 @@
     }
     .price-card li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
+    .memoria-box {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 1.35rem; box-shadow: 0 8px 24px rgba(11,61,92,0.05);
+    }
+    .memoria-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    #memoriaBuscar {
+      flex: 1 1 260px; padding: 0.65rem 0.8rem; border: 1px solid var(--line);
+      border-radius: 10px; font: inherit; outline: none;
+    }
+    #memoriaBuscar:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    .memoria-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .memoria-tabs button {
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.8rem; font-weight: 600;
+      padding: 0.4rem 0.8rem; border-radius: 999px; cursor: pointer;
+    }
+    .memoria-tabs button.active { background: var(--ink); border-color: var(--ink); color: white; }
+    .memoria-stats { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted); }
+    .memoria-list {
+      display: grid; gap: 0.7rem; margin-top: 0.75rem;
+      max-height: 540px; overflow: auto; padding-right: 0.3rem;
+    }
+    .memoria-item {
+      border: 1px solid var(--line); border-radius: 12px;
+      padding: 0.85rem 1rem; background: #FBFAF6;
+    }
+    .memoria-item .tag {
+      display: inline-block; font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--accent); background: #EEF7F5; border: 1px solid #B8D9D4;
+      border-radius: 999px; padding: 0.12rem 0.5rem; margin-bottom: 0.35rem;
+    }
+    .memoria-item h4 { font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .memoria-item .meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .memoria-item .body { font-size: 0.85rem; }
+    .memoria-item .body em { color: var(--muted); }
+    .memoria-item a { font-size: 0.78rem; font-weight: 700; }
+    .memoria-empty { font-size: 0.85rem; color: var(--muted); padding: 1rem 0; }
+    .memoria-downloads {
+      margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .memoria-downloads a { font-weight: 700; }
+    .memoria-rules { margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted); }
+    .memoria-rules summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .memoria-rules ul { margin: 0.5rem 0 0 1.1rem; }
+
     footer { background: var(--ink); color: white; padding: 2.75rem 1.5rem 1.75rem; }
     .footer-inner {
       max-width: 1280px; margin: 0 auto;
@@ -408,6 +456,7 @@
         <a href="#modulos">Módulos</a>
         <a href="#protocolo">Protocolo</a>
         <a href="#precios">Precios</a>
+        <a href="#memoria">Memoria</a>
         <a href="#fuentes">Fuentes</a>
         <a href="#lexia" class="btn btn-accent" style="margin-left:0.4rem">Abrir Lexia</a>
       </nav>
@@ -740,6 +789,35 @@
     </div>
   </section>
 
+  <section class="section" id="memoria" style="padding-top:1.5rem">
+    <div class="section-header">
+      <div class="kicker">Memoria jurídica · Corpus v0.2</div>
+      <h2>Base de conocimiento jurídico</h2>
+      <p>Legislación, relaciones de reforma y jurisprudencia verificable, cada registro con su fuente oficial. Fecha de corte de la extracción: 13-12-2026.</p>
+    </div>
+    <div class="memoria-box">
+      <div class="memoria-toolbar">
+        <input type="search" id="memoriaBuscar" placeholder="Buscar por norma, artículo, tema o A. y S.…" autocomplete="off" />
+        <div class="memoria-tabs" id="memoriaTabs">
+          <button type="button" class="active" data-tab="todos">Todo</button>
+          <button type="button" data-tab="legislacion">Legislación</button>
+          <button type="button" data-tab="reformas">Reformas</button>
+          <button type="button" data-tab="jurisprudencia">Jurisprudencia</button>
+        </div>
+      </div>
+      <div class="memoria-stats" id="memoriaStats">Cargando memoria jurídica…</div>
+      <div class="memoria-list" id="memoriaList"></div>
+      <details class="memoria-rules" id="memoriaRules"></details>
+      <div class="memoria-downloads">
+        <span>Descargar corpus:</span>
+        <a href="assets/aistudio/corpus/lexiapy_corpus_v0_2.json" download>JSON v0.2</a>
+        <a href="assets/aistudio/corpus/legislacion.csv" download>Legislación (CSV)</a>
+        <a href="assets/aistudio/corpus/modificaciones.csv" download>Reformas (CSV)</a>
+        <a href="assets/aistudio/corpus/jurisprudencia.csv" download>Jurisprudencia (CSV)</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="fuentes" style="padding-top:1.5rem">
     <div class="section-header">
       <div class="kicker">Verificación obligatoria</div>
@@ -991,6 +1069,124 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
+    // ── Memoria jurídica: corpus jurídico v0.2 (legislación, reformas y jurisprudencia) ──
+    const CORPUS_URL = "assets/aistudio/corpus/lexiapy_corpus_v0_2.json";
+    const MEMORIA_LIMIT = 80;
+    const CORPUS_STOPWORDS = new Set(["que", "como", "para", "sobre", "dice", "este", "esta", "por", "con", "los", "las", "del", "una", "unos", "mas", "pero", "cuando", "donde", "desde", "hasta", "segun", "tiene", "hay", "son", "sea", "muy", "todo", "aplica", "cuanto", "cual", "cuales"]);
+    let CORPUS = null;
+    let memoriaTab = "todos";
+    let memoriaQuery = "";
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function corpusItems() {
+      if (!CORPUS) return [];
+      const legislacion = (CORPUS.legislation || []).map(x => ({
+        kind: "legislacion",
+        title: (x.number ? x.number + " — " : "") + (x.title || ""),
+        meta: [x.type, x.year, x.legal_status].filter(Boolean).join(" · "),
+        body: esc(x.notes || x.extraction || ""),
+        link: x.official_source || x.official_pdf || ""
+      }));
+      const reformas = (CORPUS.amendments || []).map(x => ({
+        kind: "reformas",
+        title: x.number + (x.year ? " (" + x.year + ")" : ""),
+        meta: [x.relationship, x.verification].filter(Boolean).join(" · "),
+        body: esc((x.modifies ? "Modifica: " + x.modifies : "") + (x.notes ? " — " + x.notes : "")),
+        link: x.source || ""
+      }));
+      const jurisprudencia = (CORPUS.jurisprudence || []).map(x => ({
+        kind: "jurisprudencia",
+        title: [x.decision, x.chamber].filter(Boolean).join(" — "),
+        meta: [x.date, x.case_number ? "Exp. " + x.case_number : "", x.source_type].filter(Boolean).join(" · "),
+        body: [
+          x.caption ? "<em>" + esc(x.caption) + "</em>" : "",
+          x.issue ? "<strong>Tema:</strong> " + esc(x.issue) : "",
+          x.holding ? "<strong>Decisión:</strong> " + esc(x.holding) : ""
+        ].filter(Boolean).join("<br />"),
+        link: x.source || ""
+      }));
+      return [...legislacion, ...reformas, ...jurisprudencia];
+    }
+
+    function renderMemoria() {
+      const listEl = document.getElementById("memoriaList");
+      const statsEl = document.getElementById("memoriaStats");
+      if (!CORPUS || !listEl || !statsEl) return;
+      const q = normalize(memoriaQuery).trim();
+      const items = corpusItems().filter(it => memoriaTab === "todos" || it.kind === memoriaTab);
+      const matches = q ? items.filter(it => normalize(it.title + " " + it.meta + " " + it.body).includes(q)) : items;
+      statsEl.textContent =
+        `${(CORPUS.legislation || []).length} normas · ${(CORPUS.amendments || []).length} reformas · ${(CORPUS.jurisprudence || []).length} fallos · corpus v${CORPUS.version || ""} · corte ${CORPUS.created_at || ""}` +
+        (q ? ` — ${matches.length} resultado(s)` : "");
+      if (!matches.length) {
+        listEl.innerHTML = `<div class="memoria-empty">No hay registros en la memoria jurídica para esa búsqueda.</div>`;
+        return;
+      }
+      listEl.innerHTML = matches.slice(0, MEMORIA_LIMIT).map(it => `
+        <article class="memoria-item">
+          <span class="tag">${it.kind}</span>
+          <h4>${esc(it.title)}</h4>
+          ${it.meta ? `<div class="meta">${esc(it.meta)}</div>` : ""}
+          ${it.body ? `<div class="body">${it.body}</div>` : ""}
+          ${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">Ver fuente oficial ↗</a>` : ""}
+        </article>`).join("") +
+        (matches.length > MEMORIA_LIMIT ? `<div class="memoria-empty">Mostrando ${MEMORIA_LIMIT} de ${matches.length}. Afiná la búsqueda.</div>` : "");
+    }
+
+    function renderMemoriaRules() {
+      const el = document.getElementById("memoriaRules");
+      const rules = (CORPUS && CORPUS.data_quality_rules) || [];
+      if (!el || !rules.length) return;
+      el.innerHTML = `<summary>Reglas de calidad del corpus (${rules.length})</summary><ul>` +
+        rules.map(r => `<li>${esc(r)}</li>`).join("") + `</ul>`;
+    }
+
+    function corpusAnswer(q) {
+      if (!CORPUS) return null;
+      const terms = [...new Set(normalize(q).split(/[^a-z0-9]+/).filter(t => t.length > 3 && !CORPUS_STOPWORDS.has(t)))];
+      if (!terms.length) return null;
+      const scored = corpusItems().map(it => {
+        const hay = normalize(it.title + " " + it.meta + " " + it.body.replace(/<[^>]+>/g, " "));
+        let score = 0;
+        for (const t of terms) if (hay.includes(t)) score += 1;
+        return { it, score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+      if (!scored.length) return null;
+      const top = scored.slice(0, 4);
+      const answer = `<strong>Memoria jurídica — registros que coinciden con tu consulta</strong> (corpus v${esc(CORPUS.version || "")}, corte ${esc(CORPUS.created_at || "")})<br /><br />` +
+        top.map(({ it }) => `<strong>${esc(it.title)}</strong><br />` +
+          (it.meta ? `<span style="font-size:0.85em;opacity:0.85">${esc(it.meta)}</span><br />` : "") +
+          (it.body ? `${it.body}<br />` : "") +
+          (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">Fuente oficial ↗</a>` : "") +
+          `<br />`).join("");
+      return { answer, sources: ["bacn", "jurisprudencia"], score: top[0].score };
+    }
+
+    fetch(CORPUS_URL)
+      .then(r => { if (!r.ok) throw new Error("corpus"); return r.json(); })
+      .then(data => { CORPUS = data; renderMemoria(); renderMemoriaRules(); })
+      .catch(() => {
+        const statsEl = document.getElementById("memoriaStats");
+        if (statsEl) statsEl.textContent = "No se pudo cargar la memoria jurídica local. Consultá las fuentes oficiales en la sección Fuentes.";
+      });
+
+    document.getElementById("memoriaBuscar").addEventListener("input", (e) => {
+      memoriaQuery = e.target.value;
+      renderMemoria();
+    });
+    document.querySelectorAll("#memoriaTabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        memoriaTab = btn.getAttribute("data-tab");
+        document.querySelectorAll("#memoriaTabs button").forEach(b => b.classList.toggle("active", b === btn));
+        renderMemoria();
+      });
+    });
+
     function findAnswer(text) {
       const q = normalize(text);
       let best = null, bestScore = 0;
@@ -1001,7 +1197,10 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
         }
         if (score > bestScore) { bestScore = score; best = item; }
       }
+      const corpusHit = corpusAnswer(q);
+      if (corpusHit && (/\d{1,4}\s*\/\s*\d{2,4}/.test(q) || !best || bestScore === 0)) return corpusHit;
       if (best && bestScore > 0) return best;
+      if (corpusHit) return corpusHit;
 
       return {
         answer: `Gracias por la consulta. Para una orientación más precisa necesito un poco más de contexto (materia, instancia, pretensión o, si ya lo tienes, el número de Acuerdo y Sentencia).

@@ -1,0 +1,598 @@
+{
+  "title": "LexIA Paraguay — Corpus jurídico inicial",
+  "version": "0.2",
+  "created_at": "2026-12-13",
+  "scope": "Registro estructurado de fuentes oficiales, relaciones de reforma y referencias jurisprudenciales verificables. No es todavía una consolidación exhaustiva de toda la legislación paraguaya ni una certificación general de vigencia.",
+  "source_policy": "Prioridad a BACN, Poder Judicial y Corte Suprema de Justicia. Las fuentes secundarias solo se usan para descubrir relaciones y deben contrastarse con el texto oficial antes de activar una regla jurídica.",
+  "legislation": [
+    {
+      "id": "PY-CN-1992",
+      "type": "Constitución",
+      "number": "Constitución Nacional",
+      "year": 1992,
+      "title": "Constitución de la República del Paraguay",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/9580/constitucion-",
+      "official_pdf": "https://www.bacn.gov.py/descarga/9580/CONSTITUCION_ORIGINAL_FIRMADA.pdf",
+      "extraction": "Texto HTML extraído; PDF original enlazado",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "BACN publica también un archivo separado denominado Enmienda Constitucional N° 1; verificar su alcance y cualquier otra enmienda antes de consolidar."
+    },
+    {
+      "id": "PY-L-1183-1985",
+      "type": "Código",
+      "number": "Ley 1183/85",
+      "year": 1985,
+      "title": "Código Civil",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/5293/codigo-civil",
+      "official_pdf": "https://www.bacn.gov.py/descarga/5293/20170807084214.pdf",
+      "extraction": "Texto HTML extenso extraído; PDF original enlazado",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "Se identificaron relaciones de modificación con Leyes 2169 y 4586; el mapa de reformas no es exhaustivo."
+    },
+    {
+      "id": "PY-L-1337-1988",
+      "type": "Código",
+      "number": "Ley 1337/88",
+      "year": 1988,
+      "title": "Código Procesal Civil",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/3038/codigo-procesal-civil",
+      "official_pdf": "https://www.bacn.gov.py/descarga/3038/20150225135017.pdf",
+      "extraction": "Texto HTML extenso extraído; PDF original enlazado",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "Se identificó Ley 4867/2013 como reforma del artículo 173. Otras reformas deben investigarse."
+    },
+    {
+      "id": "PY-L-1160-1997",
+      "type": "Código",
+      "number": "Ley 1160/97",
+      "year": 1997,
+      "title": "Código Penal",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/3497/ley-n-1160-",
+      "official_pdf": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "extraction": "Texto base BACN extraído; edición oficial CSJ actualizada y concordada hasta mayo de 2025 enlazada",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "La edición concordada de la CSJ identifica varias leyes modificatorias y algunas derogaciones; no equivale a certificar vigencia a la fecha actual. La edición CSJ incluye una lista expresa de reformas hasta mayo de 2025, entre ellas Leyes 7394/24, 7220/24, 7300/24, 7062/23, 6934/22, 6830/21 y 6771/21.",
+      "consolidated_version_date": "2025-05-21"
+    },
+    {
+      "id": "PY-L-1286-1998",
+      "type": "Código",
+      "number": "Ley 1286/98",
+      "year": 1998,
+      "title": "Código Procesal Penal",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/203/ley-n-1286-codigo-procesal-penal",
+      "official_pdf": null,
+      "extraction": "Texto HTML recuperado; URL directa del PDF no incluida porque no quedó verificada en esta pasada",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "La jurisprudencia seleccionada cita, entre otros, los artículos 78, 400 y 461. La CSJ ofrece además una edición oficial actualizada y concordada con fecha 10-05-2024; revisar reformas posteriores.",
+      "consolidated_official_edition": "https://www.pj.gov.py/ebook/cod-proc-penal.php",
+      "consolidated_version_date": "2024-05-10"
+    },
+    {
+      "id": "PY-L-213-1993",
+      "type": "Código",
+      "number": "Ley 213/93",
+      "year": 1993,
+      "title": "Código del Trabajo",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/2608/ley-n-213-establece-el-codigo-deltrabajo",
+      "official_pdf": "https://www.bacn.gov.py/descarga/2608/20140918105444.pdf",
+      "extraction": "Texto HTML extenso extraído; PDF original enlazado",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "Ley 496/95 modifica, amplía y deroga numerosos artículos; deben verificarse también reformas posteriores."
+    },
+    {
+      "id": "PY-L-1680-2001",
+      "type": "Código",
+      "number": "Ley 1680/01",
+      "year": 2001,
+      "title": "Código de la Niñez y la Adolescencia",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.bacn.gov.py/leyes-paraguayas/5261/codigo-de-la-ninez-y-la-adolescencia",
+      "official_pdf": "https://www.bacn.gov.py/descarga/5261/ley%2016802001%20codigo%20de%20la%20ni%C3%B1ez0001.pdf",
+      "extraction": "Texto HTML extenso extraído; PDF original enlazado",
+      "legal_status": "No verificado integralmente al 13-12-2026",
+      "notes": "Leyes 2169/03 y 6083/18 contienen modificaciones expresas; Ley 6486/19 es normativa conexa y debe incorporarse en el grafo según sus artículos modificatorios."
+    },
+    {
+      "id": "PY-L-879-1981",
+      "type": "Código",
+      "number": "Ley 879/81",
+      "year": 1981,
+      "title": "Código de Organización Judicial",
+      "jurisdiction": "Paraguay",
+      "official_source": "https://www.pj.gov.py/ebook/libros_files/Codigo-Organizacion-Judicial-Actualizado-Concordado-2024.pdf",
+      "official_pdf": "https://www.pj.gov.py/ebook/libros_files/Codigo-Organizacion-Judicial-Actualizado-Concordado-2024.pdf",
+      "extraction": "Edición oficial CSJ actualizada y concordada, segunda edición digital 2024, extraída",
+      "legal_status": "Edición de 2024; reformas posteriores a esa edición pendientes de comprobación",
+      "notes": "No tratar la edición 2024 como consolidación vigente garantizada para diciembre de 2026."
+    }
+  ],
+  "amendments": [
+    {
+      "id": "PY-L-2169-2003",
+      "number": "Ley 2169/03",
+      "year": 2003,
+      "modifies": "Ley 1183/85 (Código Civil), art. 36 y deroga inciso a) del art. 39; también modifica art. 2 de Ley 1680/01",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/4845/ley-n-2169-establece-la-mayoria-de-edad",
+      "relationship": "modifica y deroga parcialmente",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-4586-2012",
+      "number": "Ley 4586/12",
+      "year": 2012,
+      "modifies": "Ley 1183/85 (Código Civil), art. 108",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/3096/ley-n-4586--modifica-parcialmente-el-articulo-108-de-la-ley-n-118385-codigo-civil-paraguayo",
+      "relationship": "modifica artículo",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-4867-2013",
+      "number": "Ley 4867/13",
+      "year": 2013,
+      "modifies": "Ley 1337/88 (Código Procesal Civil), art. 173",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/3177/ley-n-4867-modifica-el-articulo-173-de-la-ley-n-133788-codigo-procesal-civil",
+      "relationship": "modifica artículo",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-3440-2008",
+      "number": "Ley 3440/08",
+      "year": 2008,
+      "modifies": "Ley 1160/97 (Código Penal), múltiples artículos enumerados en el art. 1 de la ley",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/3485/ley-n-3440-modifica-varias-disposiciones-de-la-ley-n-116097-codigo-penal",
+      "relationship": "modifica y reestructura",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-6452-2019",
+      "number": "Ley 6452/19",
+      "year": 2019,
+      "modifies": "Ley 1160/97 y Ley 3440/08; modifica arts. 91, 191, 196, 268 e incorpora un capítulo en Libro Segundo",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/9058/ley-n-6452-modifica-varias-disposiciones-de-la-ley-n-11601997-codigo-penal-y-su-modificatoria-la-ley-n-34402008",
+      "relationship": "modifica e incorpora",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-6535-2020",
+      "number": "Ley 6535/20",
+      "year": 2020,
+      "modifies": "Ley 1160/97, art. 103 (texto ya modificado por Ley 3440/08)",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/9215/ley-n-6535-modifica-el-articulo-103-de-la-ley-n-11601997-codigo-penal",
+      "relationship": "modifica artículo",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-6934-2022",
+      "number": "Ley 6934/22",
+      "year": 2022,
+      "modifies": "Ley 1160/97, art. 229, tras reformas de Leyes 3440/08, 4628/12 y 5378/14",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/10525/ley-n-6934-modifica-el-articulo-229-de-la-ley-n-11601997-codigo-penal-modificado-por-las-leyes-ns-34402008-46282012-y-53782014",
+      "relationship": "modifica artículo; el compendio CSJ señala derogación de leyes anteriores 5378/14 y 4770/12",
+      "verification": "Texto BACN extraído y concordancia CSJ consultada"
+    },
+    {
+      "id": "PY-L-496-1995",
+      "number": "Ley 496/95",
+      "year": 1995,
+      "modifies": "Ley 213/93 (Código del Trabajo), numerosos artículos enumerados en el art. 1",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/2514/ley-n-496-modifica-amplia-y-deroga-articulos-de-la-ley-21393-codigo-del-trabajo",
+      "relationship": "modifica, amplía y deroga artículos",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-6083-2018",
+      "number": "Ley 6083/18",
+      "year": 2018,
+      "modifies": "Ley 1680/01 (Código de la Niñez y la Adolescencia), arts. 29, 41, 92, 93, 94, 95, 96, 158, 159, 165, 167 y 175",
+      "source": "https://www.bacn.gov.py/leyes-paraguayas/8441/ley-n-6083-modifica-la-ley-n-168001-codigo-de-la-ninez-y-la-adolescencia",
+      "relationship": "modifica artículos",
+      "verification": "Texto BACN extraído"
+    },
+    {
+      "id": "PY-L-6486-2020",
+      "number": "Ley 6486/20",
+      "year": 2020,
+      "modifies": "Normativa de promoción y protección del derecho de niños, niñas y adolescentes a vivir en familia; la Gaceta Judicial CSJ la identifica como modificatoria del art. 34 del Código de la Niñez",
+      "source": "https://digestolegislativo.gov.py/detalles&id=11114",
+      "relationship": "normativa conexa; confirmar el texto modificatorio artículo por artículo",
+      "verification": "Digesto Legislativo identifica la ley con fecha 30-01-2020; Gaceta Judicial CSJ 3/2023 la cita como 6486/19, discrepancia de referencia que debe resolverse al cotejar la publicación oficial",
+      "notes": "La Gaceta Judicial CSJ 3/2023 la cita como Ley 6486/19 al referirse al art. 34 del Código de la Niñez; el Digesto la identifica como Ley 6486 del 30-01-2020. Mantener la discrepancia señalada hasta cotejar publicación/promulgación oficial."
+    },
+    {
+      "id": "PY-L-7394-2024",
+      "number": "Ley 7394/24",
+      "year": 2024,
+      "modifies": "Ley 1160/97, arts. 128, 135a y 135b; reformas previas 3440/08 y 6002/17",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículos",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ; texto BACN individual pendiente"
+    },
+    {
+      "id": "PY-L-7220-2024",
+      "number": "Ley 7220/24",
+      "year": 2024,
+      "modifies": "Ley 1160/97, art. 172",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ; texto BACN individual pendiente"
+    },
+    {
+      "id": "PY-L-7300-2024",
+      "number": "Ley 7300/24",
+      "year": 2024,
+      "modifies": "Ley 1160/97, art. 173; protege integridad del sistema eléctrico y regula incautación/comiso",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo y agrega reglas sobre incautación/comiso",
+      "verification": "Identificada y texto incluido como anexo en la edición concordada oficial CSJ"
+    },
+    {
+      "id": "PY-L-7062-2023",
+      "number": "Ley 7062/23",
+      "year": 2023,
+      "modifies": "Ley 1160/97, arts. 8, 105 y 240; incorpora el hecho punible de sicariato",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica e incorpora tipo penal",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ; texto BACN individual pendiente"
+    },
+    {
+      "id": "PY-L-6830-2021",
+      "number": "Ley 6830/21",
+      "year": 2021,
+      "modifies": "Ley 1160/97, art. 142 (invasión de inmueble ajeno)",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ; texto BACN individual pendiente"
+    },
+    {
+      "id": "PY-L-6771-2021",
+      "number": "Ley 6771/21",
+      "year": 2021,
+      "modifies": "Ley 1160/97, art. 107",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ; texto BACN individual pendiente"
+    },
+    {
+      "id": "PY-L-6002-2017",
+      "number": "Ley 6002/17",
+      "year": 2017,
+      "modifies": "Ley 1160/97, arts. 135a y 135b (reformados posteriormente por Ley 7394/24)",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículos",
+      "verification": "Referencia cruzada en la lista oficial CSJ; texto BACN individual pendiente"
+    },
+    {
+      "id": "PY-L-5016-2014",
+      "number": "Ley 5016/14",
+      "year": 2014,
+      "modifies": "Ley 1160/97, art. 217, numeral 1; Ley Nacional de Tránsito y Seguridad Vial",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo penal en norma de tránsito",
+      "verification": "Identificada en la lista oficial de leyes citadas del Código Penal concordado CSJ"
+    },
+    {
+      "id": "PY-L-4628-2012",
+      "number": "Ley 4628/12",
+      "year": 2012,
+      "modifies": "Ley 1160/97, art. 229, reforma posterior sustituida por Ley 6934/22",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo; antecedente reformatorio",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ"
+    },
+    {
+      "id": "PY-L-4614-2012",
+      "number": "Ley 4614/12",
+      "year": 2012,
+      "modifies": "Ley 1160/97, arts. 236 y 309",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículos",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ"
+    },
+    {
+      "id": "PY-L-4439-2011",
+      "number": "Ley 4439/11",
+      "year": 2011,
+      "modifies": "Ley 1160/97, arts. 140, 175 y 188; incorpora arts. 146b, 146c, 146d, 174b, 175b y 248b",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica e incorpora artículos",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ"
+    },
+    {
+      "id": "PY-L-2212-2003",
+      "number": "Ley 2212/03",
+      "year": 2003,
+      "modifies": "Ley 1160/97, art. 126 (secuestro)",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica artículo",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ"
+    },
+    {
+      "id": "PY-L-2593-2005",
+      "number": "Ley 2593/05",
+      "year": 2005,
+      "modifies": "Ley 1160/97, art. 184 (deroga parte del artículo); también reforma ley de patentes",
+      "source": "https://www.pj.gov.py/ebook/libros_files/coleccion-derecho-penal.pdf",
+      "relationship": "modifica y deroga parcialmente",
+      "verification": "Identificada en la lista oficial de leyes modificatorias del Código Penal concordado CSJ"
+    }
+  ],
+  "jurisprudence": [
+    {
+      "id": "CSJ-CONST-434-2023",
+      "decision": "Acuerdo y Sentencia 434/2023",
+      "date": "2023-09-08",
+      "chamber": "Sala Constitucional",
+      "case_number": "1466/23",
+      "caption": "Excepción de inconstitucionalidad opuesta por Víctor Allende en representación de Miguel Ángel Cabral Duarte s/ Producción mediata de documentos públicos de contenido falso",
+      "issue": "Improcedencia de la excepción de inconstitucionalidad utilizada para impugnar resoluciones/actos procesales, en lugar de cuestionar un acto normativo.",
+      "holding": "No hacer lugar a la excepción; impone costas.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/AYS-434.pdf",
+      "source_type": "Texto íntegro oficial de la resolución",
+      "confidence": "Alta: texto de sentencia descargado y contrastado con ficha oficial del compendio"
+    },
+    {
+      "id": "CSJ-CONST-103-2023",
+      "decision": "Acuerdo y Sentencia 103/2023",
+      "date": "2023-02-16",
+      "chamber": "Sala Constitucional",
+      "case_number": "1547/22",
+      "caption": "Feliciano Ramírez Arzamendia s/ Abuso sexual en niños en Caazapá",
+      "issue": "Excepción de inconstitucionalidad contra acusaciones fiscales; la ficha resume los motivos y fundamentos.",
+      "holding": "La ficha del compendio integra un conjunto de excepciones rechazadas por la Sala Constitucional.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional, no texto íntegro individual"
+    },
+    {
+      "id": "CSJ-CONST-104-2023",
+      "decision": "Acuerdo y Sentencia 104/2023",
+      "date": "2023-02-17",
+      "chamber": "Sala Constitucional",
+      "case_number": "702/21",
+      "caption": "Jonathan Eduardo Osorio s/ Homicidio culposo",
+      "issue": "Excepción opuesta contra resolución judicial sobre exclusión probatoria.",
+      "holding": "La ficha refiere que la excepción no es vía para atacar directamente una resolución judicial.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional, no texto íntegro individual"
+    },
+    {
+      "id": "CSJ-CONST-5-2023",
+      "decision": "Acuerdo y Sentencia 5/2023",
+      "date": "2023-02-01",
+      "chamber": "Sala Constitucional",
+      "case_number": "473/2019",
+      "issue": "Lesión de confianza; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-15-2023",
+      "decision": "Acuerdo y Sentencia 15/2023",
+      "date": "2023-02-07",
+      "chamber": "Sala Constitucional",
+      "case_number": "777/22",
+      "issue": "Lavado de dinero; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-16-2023",
+      "decision": "Acuerdo y Sentencia 16/2023",
+      "date": "2023-02-07",
+      "chamber": "Sala Constitucional",
+      "case_number": "1931/22",
+      "issue": "Injuria; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-17-2023",
+      "decision": "Acuerdo y Sentencia 17/2023",
+      "date": "2023-02-07",
+      "chamber": "Sala Constitucional",
+      "case_number": "1406/22",
+      "issue": "Estafa; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-135-2023",
+      "decision": "Acuerdo y Sentencia 135/2023",
+      "date": "2023-02-24",
+      "chamber": "Sala Constitucional",
+      "case_number": "1511/22",
+      "issue": "Hurto agravado; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-289-2023",
+      "decision": "Acuerdo y Sentencia 289/2023",
+      "date": "2023-04-13",
+      "chamber": "Sala Constitucional",
+      "case_number": "355/23",
+      "issue": "Violencia familiar; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-290-2023",
+      "decision": "Acuerdo y Sentencia 290/2023",
+      "date": "2023-04-13",
+      "chamber": "Sala Constitucional",
+      "case_number": "467/23",
+      "issue": "Tenencia de estupefacientes; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-302-2023",
+      "decision": "Acuerdo y Sentencia 302/2023",
+      "date": "2023-05-11",
+      "chamber": "Sala Constitucional",
+      "case_number": "2428/22",
+      "issue": "Estafa; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-303-2023",
+      "decision": "Acuerdo y Sentencia 303/2023",
+      "date": "2023-05-11",
+      "chamber": "Sala Constitucional",
+      "case_number": "238/18",
+      "issue": "Tráfico de influencias; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-309-2023",
+      "decision": "Acuerdo y Sentencia 309/2023",
+      "date": "2023-05-18",
+      "chamber": "Sala Constitucional",
+      "case_number": "2465/18",
+      "issue": "Lesión grave; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-312-2023",
+      "decision": "Acuerdo y Sentencia 312/2023",
+      "date": "2023-05-22",
+      "chamber": "Sala Constitucional",
+      "case_number": "288/23",
+      "issue": "Hechos punibles contra el estado civil, el matrimonio y la familia; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-314-2023",
+      "decision": "Acuerdo y Sentencia 314/2023",
+      "date": "2023-05-24",
+      "chamber": "Sala Constitucional",
+      "case_number": "2513/22",
+      "issue": "Lesión grave; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-316-2023",
+      "decision": "Acuerdo y Sentencia 316/2023",
+      "date": "2023-05-24",
+      "chamber": "Sala Constitucional",
+      "case_number": "2294/22",
+      "issue": "Estafa; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-323-2023",
+      "decision": "Acuerdo y Sentencia 323/2023",
+      "date": "2023-05-26",
+      "chamber": "Sala Constitucional",
+      "case_number": "117/19",
+      "issue": "Cohecho pasivo; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-333-2023",
+      "decision": "Acuerdo y Sentencia 333/2023",
+      "date": "2023-06-07",
+      "chamber": "Sala Constitucional",
+      "case_number": "9621/17",
+      "issue": "Lavado de dinero; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-201-2023",
+      "decision": "Acuerdo y Sentencia 201/2023",
+      "date": "2023-03-09",
+      "chamber": "Sala Constitucional",
+      "case_number": "1917/22",
+      "issue": "Cohecho pasivo; excepción de inconstitucionalidad.",
+      "source": "https://www.pj.gov.py/images/contenido/otp/compendio-ays-dictadas-sala-constitucional-csj.pdf",
+      "source_type": "Resumen institucional"
+    },
+    {
+      "id": "CSJ-CONST-381-2023",
+      "decision": "Acuerdo y Sentencia 381/2023",
+      "date": "2023-07-21",
+      "chamber": "Sala Constitucional",
+      "caption": "Excepción de inconstitucionalidad opuesta por E.L. en representación de R.E. y otros s/ hecho punible de coacción grave y otros",
+      "issue": "Excepción de inconstitucionalidad no dirigida contra una norma sino contra acto procesal; alcance del art. 400 CPP y art. 538 CPC.",
+      "holding": "Rechazo de la excepción; el compendio de Gaceta describe que no es vía idónea para impugnar actos procesales.",
+      "source": "https://www.pj.gov.py/ebook/libros_files/Gaceta_Judicial_3_2023.pdf",
+      "source_type": "Gaceta Judicial CSJ, texto de jurisprudencia publicado"
+    },
+    {
+      "id": "CSJ-CONST-295-2023",
+      "decision": "Acuerdo y Sentencia 295/2023",
+      "date": "2023-04-27",
+      "chamber": "Sala Constitucional",
+      "caption": "Acción de inconstitucionalidad promovida por J.M.G.P., M.G.C. y otros en autos J.M.G.P. y otros s/ Actividades Peligrosas en la Construcción",
+      "issue": "Apelabilidad de decisiones adoptadas en audiencia preliminar; alcance del art. 461 in fine CPP y derecho a revisión.",
+      "holding": "La Gaceta resume que se hizo lugar parcialmente y se ordenó remisión a otro Tribunal de Apelación.",
+      "source": "https://www.pj.gov.py/ebook/libros_files/Gaceta_Judicial_3_2023.pdf",
+      "source_type": "Gaceta Judicial CSJ, texto de jurisprudencia publicado"
+    },
+    {
+      "id": "CSJ-PEN-213-2023",
+      "decision": "Acuerdo y Sentencia 213/2023",
+      "date": "2023-05-19",
+      "chamber": "Sala Penal",
+      "caption": "B. S.A. c/ Resolución del 21 de setiembre dictada por SEDECO, expediente 626/22",
+      "issue": "Contencioso administrativo y derechos de usuarios frente a prestación deficiente de servicios.",
+      "holding": "Desestimó recurso de nulidad y no hizo lugar a apelación; confirmó A&S 101/2022 del Tribunal de Cuentas, Segunda Sala.",
+      "source": "https://www.pj.gov.py/ebook/libros_files/Gaceta_Judicial_3_2023.pdf",
+      "source_type": "Gaceta Judicial CSJ, texto de jurisprudencia publicado"
+    },
+    {
+      "id": "CSJ-PEN-34-2023",
+      "decision": "Acuerdo y Sentencia 34/2023",
+      "date": "2023-02-13",
+      "chamber": "Sala Penal",
+      "caption": "T.R.G.S.A. c/ Resolución N° 542/19 de SEDECO",
+      "issue": "Contencioso administrativo, apelación contra decisión del Tribunal de Cuentas.",
+      "holding": "Tuvo por desistido el recurso de nulidad y no hizo lugar a apelación; confirmó A&S 106/2021 del Tribunal de Cuentas, Segunda Sala.",
+      "source": "https://www.pj.gov.py/ebook/libros_files/Gaceta_Judicial_3_2023.pdf",
+      "source_type": "Gaceta Judicial CSJ, texto de jurisprudencia publicado"
+    },
+    {
+      "id": "CSJ-CIV-27-2023",
+      "decision": "Acuerdo y Sentencia 27/2023",
+      "date": "2023-06-26",
+      "chamber": "Sala Civil y Comercial",
+      "caption": "J.C.F.K. y otros c/ L.Q. S.A., s/ indemnización de daño moral",
+      "issue": "Responsabilidad civil, daño moral, carga de la prueba y ejercicio abusivo de derechos.",
+      "source": "https://www.pj.gov.py/ebook/libros_files/Gaceta_Judicial_3_2023.pdf",
+      "source_type": "Gaceta Judicial CSJ, texto de jurisprudencia publicado"
+    },
+    {
+      "id": "CSJ-CIV-23-2023",
+      "decision": "Acuerdo y Sentencia 23/2023",
+      "date": "2023-06-06",
+      "chamber": "Sala Civil",
+      "caption": "R.R.S. c/ A.M.D. s/ indemnización de daños y perjuicios",
+      "issue": "Daños y perjuicios, prueba documental, presunciones y cuantificación indemnizatoria.",
+      "source": "https://www.pj.gov.py/ebook/libros_files/Gaceta_Judicial_3_2023.pdf",
+      "source_type": "Gaceta Judicial CSJ, texto de jurisprudencia publicado"
+    }
+  ],
+  "data_quality_rules": [
+    "No declarar vigente una norma sin revisar publicación, entrada en vigor, reformas, derogaciones y disposiciones transitorias.",
+    "Guardar texto original y cada reforma como documentos separados; generar una versión consolidada solo con trazabilidad por artículo.",
+    "No confundir ficha o sumario jurisprudencial con sentencia íntegra.",
+    "Citar siempre órgano, sala, número, fecha, causa/expediente cuando conste, y URL oficial.",
+    "Guardar fecha de extracción, hash del documento y metadatos de fuente.",
+    "Cuando falte identificador de causa, texto completo o dato de vigencia, marcarlo como no disponible y no inferirlo."
+  ],
+  "amendment_scope_note": "Para el Código Penal se incorporó la lista de reformas identificada en la edición oficial concordada CSJ con actualización de mayo de 2025. Para otros códigos, el mapa de reformas sigue siendo parcial."
+}
