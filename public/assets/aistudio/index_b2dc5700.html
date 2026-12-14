@@ -377,6 +377,16 @@
     }
     .memoria-tabs button.active { background: var(--ink); border-color: var(--ink); color: white; }
     .memoria-stats { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted); }
+    .memoria-codes { display: none; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .memoria-codes.visible { display: flex; }
+    .code-chip {
+      border: 1px solid var(--line); background: white; color: var(--ink);
+      font: inherit; font-size: 0.78rem; font-weight: 600;
+      padding: 0.38rem 0.7rem; border-radius: 8px; cursor: pointer;
+    }
+    .code-chip span { opacity: 0.55; font-weight: 500; margin-left: 0.25rem; }
+    .code-chip.active { background: var(--accent); border-color: var(--accent); color: white; }
+    .code-chip.active span { opacity: 0.85; }
     .memoria-list {
       display: grid; gap: 0.7rem; margin-top: 0.75rem;
       max-height: 540px; overflow: auto; padding-right: 0.3rem;
@@ -793,7 +803,7 @@
     <div class="section-header">
       <div class="kicker">Memoria jurídica · Corpus v0.2</div>
       <h2>Base de conocimiento jurídico</h2>
-      <p>Legislación, relaciones de reforma y jurisprudencia verificable, cada registro con su fuente oficial. Fecha de corte de la extracción: 13-12-2026.</p>
+      <p>Legislación, relaciones de reforma, jurisprudencia verificable y el texto completo de los ocho códigos, artículo por artículo, cada registro con su fuente oficial. Fecha de corte de la extracción: 13-12-2026.</p>
     </div>
     <div class="memoria-box">
       <div class="memoria-toolbar">
@@ -803,8 +813,10 @@
           <button type="button" data-tab="legislacion">Legislación</button>
           <button type="button" data-tab="reformas">Reformas</button>
           <button type="button" data-tab="jurisprudencia">Jurisprudencia</button>
+          <button type="button" data-tab="codigos">Códigos</button>
         </div>
       </div>
+      <div class="memoria-codes" id="memoriaCodes"></div>
       <div class="memoria-stats" id="memoriaStats">Cargando memoria jurídica…</div>
       <div class="memoria-list" id="memoriaList"></div>
       <details class="memoria-rules" id="memoriaRules"></details>
@@ -1076,6 +1088,21 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
     let CORPUS = null;
     let memoriaTab = "todos";
     let memoriaQuery = "";
+    const CODIGOS_INDEX_URL = "assets/aistudio/corpus/codigos/index.json";
+    const CODIGOS_KEYS = [
+      { id: "codigo-trabajo", keys: ["codigo del trabajo", "codigo laboral", "ley 213"] },
+      { id: "codigo-civil", keys: ["codigo civil", "ley 1183"] },
+      { id: "codigo-procesal-civil", keys: ["procesal civil", "ley 1337"] },
+      { id: "codigo-procesal-penal", keys: ["procesal penal", "ley 1286"] },
+      { id: "codigo-penal", keys: ["codigo penal", "ley 1160"] },
+      { id: "codigo-ninez", keys: ["ninez", "adolescencia", "ley 1680"] },
+      { id: "codigo-organizacion-judicial", keys: ["organizacion judicial", "ley 879"] },
+      { id: "constitucion", keys: ["constitucion nacional"] }
+    ];
+    let CODIGOS_INDEX = null;
+    let codigoActual = null;
+    let codigoArticulos = null;
+    const codigoCache = {};
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -1116,7 +1143,9 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
     function renderMemoria() {
       const listEl = document.getElementById("memoriaList");
       const statsEl = document.getElementById("memoriaStats");
-      if (!CORPUS || !listEl || !statsEl) return;
+      if (!listEl || !statsEl) return;
+      if (memoriaTab === "codigos") { renderCodigoArticulos(); return; }
+      if (!CORPUS) return;
       const q = normalize(memoriaQuery).trim();
       const items = corpusItems().filter(it => memoriaTab === "todos" || it.kind === memoriaTab);
       const matches = q ? items.filter(it => normalize(it.title + " " + it.meta + " " + it.body).includes(q)) : items;
@@ -1144,6 +1173,123 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       if (!el || !rules.length) return;
       el.innerHTML = `<summary>Reglas de calidad del corpus (${rules.length})</summary><ul>` +
         rules.map(r => `<li>${esc(r)}</li>`).join("") + `</ul>`;
+    }
+
+    function renderCodigosSelector() {
+      const el = document.getElementById("memoriaCodes");
+      if (!el || !CODIGOS_INDEX) return;
+      el.innerHTML = (CODIGOS_INDEX.codes || []).map(c =>
+        `<button type="button" class="code-chip${codigoActual && codigoActual.id === c.id ? " active" : ""}" data-code="${c.id}">${esc(c.title)}<span>${c.count}</span></button>`
+      ).join("");
+      el.querySelectorAll("button").forEach(btn =>
+        btn.addEventListener("click", () => seleccionarCodigo(btn.getAttribute("data-code")))
+      );
+    }
+
+    async function cargarCodigo(id) {
+      if (codigoCache[id]) return codigoCache[id];
+      const meta = ((CODIGOS_INDEX && CODIGOS_INDEX.codes) || []).find(c => c.id === id);
+      if (!meta) return null;
+      try {
+        const r = await fetch("assets/aistudio/corpus/codigos/" + meta.file);
+        if (!r.ok) throw new Error("codigo");
+        codigoCache[id] = await r.json();
+        return codigoCache[id];
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function seleccionarCodigo(id) {
+      const meta = ((CODIGOS_INDEX && CODIGOS_INDEX.codes) || []).find(c => c.id === id);
+      if (!meta) return;
+      codigoActual = meta;
+      codigoArticulos = null;
+      renderCodigosSelector();
+      renderCodigoArticulos();
+      const data = await cargarCodigo(id);
+      if (codigoActual && codigoActual.id === id) {
+        codigoArticulos = data ? (data.articles || []) : [];
+        renderCodigoArticulos();
+      }
+    }
+
+    function renderCodigoArticulos() {
+      const listEl = document.getElementById("memoriaList");
+      const statsEl = document.getElementById("memoriaStats");
+      if (!listEl || !statsEl) return;
+      if (!codigoActual) {
+        statsEl.textContent = "Elegí un código para leer su texto completo.";
+        listEl.innerHTML = "";
+        return;
+      }
+      if (!codigoArticulos) {
+        statsEl.textContent = "Cargando " + codigoActual.title + "…";
+        listEl.innerHTML = "";
+        return;
+      }
+      const q = normalize(memoriaQuery).trim();
+      let arts = codigoArticulos;
+      if (q) {
+        const num = q.match(/\b(\d{1,4}[a-z]?)\b/);
+        arts = codigoArticulos.filter(a =>
+          (num && a.n === num[1]) || normalize(a.t).includes(q)
+        );
+      }
+      statsEl.textContent =
+        `${codigoActual.title} · ${codigoActual.edition} · ${codigoArticulos.length} artículos` +
+        (q ? ` — ${arts.length} resultado(s)` : "");
+      if (!arts.length) {
+        listEl.innerHTML = `<div class="memoria-empty">No se encontró ese artículo o tema en ${esc(codigoActual.title)}.</div>`;
+        return;
+      }
+      const shown = arts.slice(0, MEMORIA_LIMIT);
+      listEl.innerHTML = shown.map(a => `
+        <article class="memoria-item">
+          <span class="tag">Art. ${esc(a.n)}</span>
+          <div class="body">${esc(a.t)}</div>
+        </article>`).join("") +
+        `<div class="memoria-empty">
+          ${arts.length > MEMORIA_LIMIT ? `Mostrando ${MEMORIA_LIMIT} de ${arts.length}. Afiná la búsqueda.<br />` : ""}
+          Texto completo según ${esc(codigoActual.edition)} (${esc(codigoActual.number)}).
+          <a href="${esc(codigoActual.source)}" target="_blank" rel="noopener">Ver fuente oficial ↗</a>
+        </div>`;
+    }
+
+    async function codeAnswer(q) {
+      const code = CODIGOS_KEYS.find(c => c.keys.some(k => q.includes(normalize(k))));
+      if (!code) return null;
+      const data = await cargarCodigo(code.id);
+      if (!data) return null;
+      const arts = data.articles || [];
+      const ref = q.match(/\b(?:art[ií]culo|art\.?)\s*(\d{1,4}[a-z]?)/);
+      if (ref) {
+        const art = arts.find(a => a.n === ref[1]);
+        if (!art) return null;
+        return {
+          answer: `<strong>${esc(data.title)} — Art. ${esc(art.n)}</strong><br /><br />${esc(art.t)}<br /><br /><span style="font-size:0.85em;opacity:0.85">${esc(data.edition)} (${esc(data.number)}). Verificá el texto en la fuente oficial.</span>`,
+          sources: ["bacn", "legislacion"]
+        };
+      }
+      const terms = [...new Set(q.split(/[^a-z0-9]+/).filter(t => t.length > 4 && !CORPUS_STOPWORDS.has(t)))];
+      if (terms.length < 2) return null;
+      const bodies = arts.map(a => normalize(a.t));
+      const df = {};
+      for (const t of terms) df[t] = bodies.reduce((n, b) => n + (b.includes(t) ? 1 : 0), 0);
+      const used = terms.filter(t => df[t] > 0).sort((a, b) => df[a] - df[b]);
+      if (!used.length) return null;
+      const rarest = used[0];
+      const hits = arts.map((a, i) => {
+        if (!bodies[i].includes(rarest)) return null;
+        return { a, score: used.reduce((s, t) => s + (bodies[i].includes(t) ? 1 / df[t] : 0), 0) };
+      }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 3);
+      if (!hits.length) return null;
+      return {
+        answer: `<strong>${esc(data.title)} — artículos relacionados</strong> (${esc(data.edition)})<br /><br />` +
+          hits.map(({ a }) => `<strong>Art. ${esc(a.n)}</strong> — ${esc(a.t.length > 420 ? a.t.slice(0, 420) + "…" : a.t)}<br /><br />`).join("") +
+          `<span style="font-size:0.85em;opacity:0.85">Verificá el texto en la fuente oficial.</span>`,
+        sources: ["bacn", "legislacion"]
+      };
     }
 
     function corpusAnswer(q) {
@@ -1175,6 +1321,11 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
         if (statsEl) statsEl.textContent = "No se pudo cargar la memoria jurídica local. Consultá las fuentes oficiales en la sección Fuentes.";
       });
 
+    fetch(CODIGOS_INDEX_URL)
+      .then(r => { if (!r.ok) throw new Error("codigos"); return r.json(); })
+      .then(data => { CODIGOS_INDEX = data; renderCodigosSelector(); })
+      .catch(() => { CODIGOS_INDEX = null; });
+
     document.getElementById("memoriaBuscar").addEventListener("input", (e) => {
       memoriaQuery = e.target.value;
       renderMemoria();
@@ -1183,11 +1334,12 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
       btn.addEventListener("click", () => {
         memoriaTab = btn.getAttribute("data-tab");
         document.querySelectorAll("#memoriaTabs button").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("memoriaCodes").classList.toggle("visible", memoriaTab === "codigos");
         renderMemoria();
       });
     });
 
-    function findAnswer(text) {
+    async function findAnswer(text) {
       const q = normalize(text);
       let best = null, bestScore = 0;
       for (const item of KNOWLEDGE) {
@@ -1197,6 +1349,9 @@ No sustituyo al abogado. La supervisión humana es el primer principio del Proto
         }
         if (score > bestScore) { bestScore = score; best = item; }
       }
+      const citaArticulo = /\b(?:art[ií]culo|art\.?)\s*\d{1,4}/.test(q);
+      const codeHit = await codeAnswer(q);
+      if (codeHit && (citaArticulo || !best || bestScore === 0)) return codeHit;
       const corpusHit = corpusAnswer(q);
       if (corpusHit && (/\d{1,4}\s*\/\s*\d{2,4}/.test(q) || !best || bestScore === 0)) return corpusHit;
       if (best && bestScore > 0) return best;
@@ -1247,9 +1402,9 @@ Si detallas el tema (sin datos identificatorios de personas), puedo señalar el 
       inputEl.value = "";
       addMessage("user", text.replace(/</g, "&lt;"));
       showTyping();
-      setTimeout(() => {
+      setTimeout(async () => {
         hideTyping();
-        const result = findAnswer(text);
+        const result = await findAnswer(text);
         addMessage("assistant", result.answer + sourcesHTML(result.sources));
       }, 650 + Math.random() * 500);
     }
