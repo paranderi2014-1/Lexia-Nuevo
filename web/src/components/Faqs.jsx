@@ -15,7 +15,7 @@ export default function Faqs() {
             <button type="button" className="faq-q" onClick={() => setAbierto(abierto === faq.id ? null : faq.id)}>
               {faq.question}
             </button>
-            {abierto === f.id && <p className="faq-a">{faq.answer}</p>}
+            {abierto === faq.id && <p className="faq-a">{faq.answer}</p>}
           </div>
         ))}
       </div>

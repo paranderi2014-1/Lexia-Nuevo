@@ -23,6 +23,39 @@ export default function Home() {
           <Link to="/calculadora" className="btn btn-lg" style={{ border: '1px solid rgba(255,255,255,0.32)', color: '#f8fafc' }}>
             Calcular plazos
           </Link>
+          <Link to="/nucleo" className="btn btn-lg" style={{ border: '1px solid rgba(255,255,255,0.32)', color: '#f8fafc' }}>
+            Núcleo multiagente
+          </Link>
+        </div>
+      </section>
+
+      <section className="card card-pad">
+        <span className="eyebrow">Núcleo de inteligencia jurídica</span>
+        <h2 className="card-title">Agentes que recuperan fuentes, verifican y dejan trazabilidad</h2>
+        <p className="small muted" style={{ marginTop: 6 }}>
+          Cada consulta pasa por un orquestador que clasifica la materia, recupera normativa y
+          jurisprudencia del corpus paraguayo, verifica cada cita contra la fuente y registra el flujo
+          completo. Ningún escrito se presenta sin aprobación de un abogado.
+        </p>
+        <div className="grid grid-3" style={{ marginTop: '0.9rem' }}>
+          <Link to="/ChatLeyPy" className="item-card">
+            <strong>Investigación asistida</strong>
+            <span className="small muted" style={{ display: 'block', marginTop: 4 }}>
+              Respuesta con pasajes, fuentes oficiales y nivel de confianza.
+            </span>
+          </Link>
+          <Link to="/expedientes" className="item-card">
+            <strong>Análisis documental</strong>
+            <span className="small muted" style={{ display: 'block', marginTop: 4 }}>
+              PDF, DOCX y TXT con cronología, montos y consultas por página.
+            </span>
+          </Link>
+          <Link to="/redactor" className="item-card">
+            <strong>Borradores revisables</strong>
+            <span className="small muted" style={{ display: 'block', marginTop: 4 }}>
+              Plantillas aprobadas, campos pendientes visibles y aprobación humana.
+            </span>
+          </Link>
         </div>
       </section>
     </div>
