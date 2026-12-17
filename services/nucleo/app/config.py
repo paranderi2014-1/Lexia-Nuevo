@@ -24,7 +24,7 @@ PUBLIC_HOST_SUFFIX = os.environ.get("BASE44_PUBLIC_HOST_SUFFIX", "").strip()
 # Motor generativo opcional. Sin clave el núcleo funciona en modo
 # "recuperación documental" y lo declara en cada respuesta.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.environ.get("NUCLEO_GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("NUCLEO_GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_BASE_URL = os.environ.get("NUCLEO_GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta")
 LLM_TIMEOUT_SECONDS = float(os.environ.get("NUCLEO_LLM_TIMEOUT", "25"))
 
