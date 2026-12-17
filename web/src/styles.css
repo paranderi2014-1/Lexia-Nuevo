@@ -2486,3 +2486,101 @@ a.card:hover,
 .auth-brand h1 { font-size: 1.5rem; font-weight: 800; margin: 1rem 0 0.2rem; letter-spacing: -0.02em; }
 .auth-logo { width: 74px; height: 74px; margin: 0 auto 0.6rem; border-radius: 999px; display: grid; place-items: center; font-size: 32px; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); }
 .install-btn { margin-top: 0.85rem; border: 1px solid hsl(var(--oro) / 0.6); background: hsl(var(--oro) / 0.1); color: hsl(var(--oro)); border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+
+/* ---------- semáforo de vencimientos ---------- */
+.venc-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.venc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.9rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.5);
+}
+
+.venc-row:hover {
+  border-color: hsl(var(--accent) / 0.45);
+}
+
+.venc-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+}
+
+.venc-dias {
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.dot-verde { background: hsl(var(--exito)); }
+.dot-ambar { background: hsl(var(--oro)); }
+.dot-rojo { background: hsl(var(--urgente)); }
+
+/* ---------- consola del núcleo ---------- */
+.chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  min-height: 0;
+}
+
+.chat-head {
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 0.6rem;
+}
+
+.chat-sugerencias {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- preguntas frecuentes ---------- */
+.faq-item {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-q {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: hsl(var(--foreground));
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+
+.faq-q:hover {
+  color: hsl(var(--accent));
+}
+
+.faq-a {
+  margin: 0 0 0.8rem;
+  font-size: 0.84rem;
+  color: hsl(var(--muted-foreground));
+}

@@ -38,6 +38,8 @@ export function Reloj() {
   );
 }
 
+export const RelojOficial = Reloj;
+
 function hora(fecha) {
   return new Intl.DateTimeFormat('es-PY', {
     timeZone: 'America/Asuncion',

@@ -1,14 +1,11 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { FUEROS, TIPOS_CLIENTE } from '@/lib/data.js';
 import { Reloj } from '@/components/Reloj.jsx';
 import Vencimientos from '@/components/Vencimientos.jsx';
 import Faqs from '@/components/Faqs.jsx';
 import { useToast } from '@/components/Toast.jsx';
-
-import { RelojOficial } from '@/components/Reloj.jsx';
-import Vencimientos from '@/components/Vencimientos.jsx';
-import Faqs from '@/components/Faqs.jsx';
 
 export default function Dashboard() {
   const [fuero, setFuero] = useState(FUEROS[0]);
@@ -38,6 +35,14 @@ export default function Dashboard() {
         </p>
         <div className="eyebrow" style={{ color: 'rgba(248,250,252,0.55)' }}>Hora oficial Paraguay</div>
         <Reloj />
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1rem' }}>
+          <Link to="/ChatLeyPy" className="btn btn-sm" style={{ background: 'hsl(var(--oro))', color: '#0b1a29' }}>
+            Abrir Chat Ley Py
+          </Link>
+          <Link to="/nucleo" className="btn btn-sm btn-outline" style={{ borderColor: 'rgba(255,255,255,0.32)', color: '#f8fafc' }}>
+            Ver núcleo multiagente
+          </Link>
+        </div>
       </section>
 
       <form className="card card-pad" onSubmit={enviar}>
